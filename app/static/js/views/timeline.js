@@ -129,7 +129,7 @@ export function timelinePanel(client) {
       onClick: () => { showTable = !showTable; storageSet("kp.tlTable", showTable ? "1" : "0"); render(); } },
       showTable ? "Hide table" : "Show as table");
     const b = data.balance;
-    clear(root).append(
+    clear(root).append(...[   // native append prints null as text
       h("h3", { class: "section-title" }, "Life timeline"),
       h("p", { class: "small muted" }, `Vimshottari mahadashas from birth (${fmtIso(data.birth)}) to the end of the 120-year cycle (${fmtIso(data.end)}, age ${age(data.end_age)}). The first period is the balance at birth: ${b.lord} ${b.years} y ${b.months} m ${Math.round(b.days)} d. Click a period to see its bhuktis.`),
       h("div", { class: "no-print" }, lifeRibbon()),
@@ -138,7 +138,7 @@ export function timelinePanel(client) {
       zoom ? h("p", { class: "small muted" }, `${fmtIso(zoom.start)} to ${fmtIso(zoom.end)}${zoom.current ? " · the running bhukti is outlined; the thin band marks the running antara" : ""}`) : null,
       zoom ? h("div", { class: "no-print" }, zoomRibbon(zoom)) : null,
       nowCard(),
-      h("div", { class: "actions b1-left" }, toggle), tbl);
+      h("div", { class: "actions b1-left" }, toggle), tbl].filter(Boolean));
     // phones: bring "You are here" into view inside the scrolling ribbon
     for (const sc of root.querySelectorAll(".b1-scroll")) {
       const nowEl = sc.querySelector(".b1-now");

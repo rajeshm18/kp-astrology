@@ -1,5 +1,75 @@
 # KP Astrology
 
+**Ask your birth chart a question in everyday words, and get a plain answer with dates.**
+Free, open source, and private: it runs entirely on your own computer.
+
+[**See it in action**](#see-it-in-action) · [**Install**](#quick-start-windows) · [**How it works**](#how-it-works)
+
+<img src="docs/screenshots/theme-cosmic.png" alt="A client's page in the Cosmic Night theme" width="100%">
+
+- **Real questions, plain answers**: career, marriage, property and more, in English or Hinglish
+- **Says when, not just whether**: dated windows worked out from your dasha periods
+- **The AI cannot invent a verdict**: written rules decide; the local model only reads the question and words replies
+- **Your data stays with you**: no account, no subscription, no cloud
+- **A full KP workbench**: charts, sub lords, significators, horary, matching, muhurat and PDF reports
+
+## See it in action
+
+All screens below use made-up sample people.
+
+### Ask a question
+"When will I get married?"
+
+<img src="docs/screenshots/answer-yes.png" alt="Answer: marriage clearly indicated, with a date window" width="100%">
+
+It does not always say yes:
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/screenshots/answer-maybe.png" alt="Will I get a promotion in the next 2 years?" width="100%"><br><b>Will I get a promotion in the next 2 years?</b><br>Could go either way, with the dates to watch.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/answer-hinglish.png" alt="kya main apna ghar khareed paunga?" width="100%"><br><b>kya main apna ghar khareed paunga?</b><br>A Hinglish question, answered honestly: unlikely at present.</td>
+</tr></table>
+
+### Every day, and for big decisions
+<table><tr>
+<td width="50%" valign="top"><img src="docs/screenshots/today.png" alt="Today for you" width="100%"><br><b>Today for you</b><br>The nine planets and what today favours.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/muhurat.png" alt="Muhurat finder" width="100%"><br><b>Muhurat finder</b><br>Good moments to begin a ceremony or a venture.</td>
+</tr></table>
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/screenshots/matching.png" alt="Marriage matching" width="100%"><br><b>Marriage matching</b><br>Two charts compared, with shared timing.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/journal.png" alt="Question journal" width="100%"><br><b>Question journal</b><br>Every answer saved, so you can record what really happened.</td>
+</tr></table>
+
+### For students and practitioners of KP
+<table><tr>
+<td width="50%" valign="top"><img src="docs/screenshots/charts.png" alt="Charts" width="100%"><br><b>Charts</b><br>Rasi, KP Bhava and Navamsa, North or South Indian style.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/significators.png" alt="Significators" width="100%"><br><b>Significators</b><br>House-wise and planet-wise, at a glance.</td>
+</tr></table>
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/screenshots/timeline.png" alt="Life timeline" width="100%"><br><b>Life timeline</b><br>Your dasha periods, with a You are here marker.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/dasha.png" alt="Dasha tree" width="100%"><br><b>Dasha tree</b><br>Open any period down to the fifth level.</td>
+</tr></table>
+
+### Made to be welcoming
+<table><tr>
+<td width="50%" valign="top"><img src="docs/screenshots/discover.png" alt="Discover" width="100%"><br><b>Discover</b><br>Common questions about KP, answered for newcomers.</td>
+<td width="50%" valign="top"><img src="docs/screenshots/theme-temple.png" alt="Seven themes" width="100%"><br><b>Seven themes</b><br>Navagraha Temple shown here.</td>
+</tr></table>
+
+Also included: horary (1 to 249), transits, family charts, a birth-time helper, a yearly forecast booklet and PDF reports.
+
+## How it works
+
+1. You type a question.
+2. A model in [LM Studio](https://lmstudio.ai) on your computer works out which life event you mean.
+3. Written KP rules (see [RULES.md](RULES.md)) decide the verdict and the dates.
+4. The answer comes back in plain words, with the full technical working available.
+
+Everything except the **Ask** tab works without LM Studio. If the app is useful to you, a star helps others find it.
+
+## For developers
+
 Offline Krishnamurti Paddhati workbench: a calculation engine (`kp/`, Phase 1) and a local
 web app (`app/`, Phase 2). Nothing is fetched from the internet at runtime.
 
