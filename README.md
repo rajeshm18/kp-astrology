@@ -59,6 +59,8 @@ It does not always say yes:
 
 Also included: horary (1 to 249), transits, family charts, a birth-time helper, a yearly forecast booklet and PDF reports.
 
+**Want others to use it from a browser?** See [DEPLOY.md](DEPLOY.md) for the public guest version.
+
 ## How it works
 
 1. You type a question.

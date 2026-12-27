@@ -92,8 +92,17 @@ def strip_think(text: str) -> str:
 class LLMClient:
     def __init__(self, base_url: str = DEFAULT_BASE_URL, model: str = DEFAULT_MODEL, *,
                  timeout: float = 180.0, connect_timeout: float = 3.0, reasoning_effort: str = "low",
-                 ttl_seconds: Optional[int] = 1800, transport: Optional[httpx.BaseTransport] = None):
-        self.base_url = validate_base_url(base_url)
+                 ttl_seconds: Optional[int] = 1800, transport: Optional[httpx.BaseTransport] = None,
+                 api_key: Optional[str] = None):
+        # api_key is passed only by the public guest version (app/public.py, from the server's environment);
+        # the URL a user types in Settings never gets one, so it stays loopback only
+        self.api_key = api_key
+        if api_key:
+            if urlsplit(base_url).scheme != "https":
+                raise URLNotAllowed("a cloud AI URL must start with https://")
+            self.base_url, ttl_seconds = base_url.rstrip("/"), None
+        else:
+            self.base_url = validate_base_url(base_url)
         self.model = model
         self.reasoning_effort = reasoning_effort
         self.ttl_seconds = ttl_seconds
@@ -103,7 +112,8 @@ class LLMClient:
     # ---------------------------------------------------------------- plumbing
     def _http(self, timeout=None) -> httpx.Client:
         return httpx.Client(timeout=timeout or self.timeout, follow_redirects=False, trust_env=False,
-                            transport=self._transport)
+                            transport=self._transport,
+                            headers={"Authorization": f"Bearer {self.api_key}"} if self.api_key else None)
 
     def _root(self) -> str:
         """Server root (base URL without the trailing /v1) for LM Studio's native REST API."""

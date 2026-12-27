@@ -4,6 +4,7 @@
 // Conversation history lives in memory only (this page); each answered question is saved to the client's
 // question journal by the server (Settings → Journal; see views/journal.js).
 import { api } from "../api.js";
+import { guest, here } from "../site.js";
 import { clear, fmtIso, h, notice, spinner } from "../util.js";
 import { friendlyBlock, postdictionBox, readingFriendly, renderAnalysis, renderReading, technical, timingBlock,
          verdictBox } from "./predict.js";
@@ -19,6 +20,7 @@ const STATE_TEXT = {
   not_running: ["bad", "Local AI not running"], model_missing: ["bad", "Model not found"], disabled: ["off", "Local AI switched off"],
   unknown: ["off", "Checking local AI…"],
 };
+if (guest) for (const s of Object.values(STATE_TEXT)) s[1] = s[1].replace("Local AI", "AI").replace("local AI", "AI");
 const STAGE_TEXT = { interpreting: "Understanding the question…", analysing: "Applying the KP rules…", wording: "Wording the answer…" };
 const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th")}`;
 
@@ -39,7 +41,8 @@ export function askPanel(client, { goPredictions, horary = null } = {}) {
   const clearBtn = h("button", { type: "button", class: "btn" }, "Clear conversation");
   const form = h("form", { class: "card form ask-form no-print", novalidate: true },
     h("div", { class: "field" }, h("label", { for: `ask-q${uid}` }, "Your question"), q,
-      h("small", { class: "hint" }, "Answered by the local AI on this computer from the rule engine's analysis. The AI never decides the verdict or the dates. Ctrl+Enter to ask.")),
+      h("small", { class: "hint" }, guest ? `Answered by a cloud AI from the rule engine's analysis, up to ${guest.ai_per_day} questions a day. The AI never decides the verdict or the dates. Ctrl+Enter to ask.`
+        : "Answered by the local AI on this computer from the rule engine's analysis. The AI never decides the verdict or the dates. Ctrl+Enter to ask.")),
     h("div", { class: "actions" }, clearBtn, go));
   const turns = h("div", { class: "ask-turns", "aria-live": "polite" });
 
@@ -289,9 +292,9 @@ export function askPanel(client, { goPredictions, horary = null } = {}) {
   const opener = cid != null ? openerBlock(cid, (text, request) => run(text, [request], { typed: true })) : null;
   const root = h("div", { class: "ask" },
     status,
-    h("p", { class: "muted small" }, "Ask in English or Hinglish. The local AI maps your question to the defined events and words the answer; the verdict, cusp, dates and timing are the rule engine's and are shown above each answer. ",
+    h("p", { class: "muted small" }, "Ask in English or Hinglish. The AI maps your question to the defined events and words the answer; the verdict, cusp, dates and timing are the rule engine's and are shown above each answer. ",
       cid != null
-        ? "Each answered question is saved in this client's Journal tab on this computer (automatic unless switched off in Settings → Journal); the conversation itself is kept only on this page."
+        ? here("Each answered question is saved in this client's Journal tab on this computer (automatic unless switched off in Settings → Journal); the conversation itself is kept only on this page.")
         : "Quick-horary questions without a client are kept only on this page — nothing is saved."),
     opener,
     cid != null ? trackerBlock(cid, (text, request) => run(text, [request], { typed: true })) : null,

@@ -524,3 +524,6 @@ button.dasha-row:hover { background: var(--surface-2); }
   .verdict-box, .pr-section .card, .checklist { break-inside: avoid; }
   .pr-table td.wrap { min-width: 0; }
   .pr-section { margin-top: 4mm; }}
+
+/* public guest version */
+.guest-note { margin: 0; padding: .5rem 1rem; text-align: center; font-size: .85rem; border-bottom: 1px solid currentColor; opacity: .85; }

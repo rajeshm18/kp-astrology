@@ -1,6 +1,7 @@
 // Settings page: calculation defaults, default chart style, ruling-planet place.
 import { api } from "../api.js";
 import { setAnswerSetting, setUiLang } from "../i18n.js";
+import { guest } from "../site.js";
 import { placeInput } from "../placeinput.js";
 import { clear, coordsText, h, notice, storageSet } from "../util.js";
 import { currentTheme, themeCards } from "../theme.js";
@@ -110,8 +111,8 @@ export async function settingsView() {
         h("small", { class: "hint" }, "Off by default. When off, these events are not listed and the API refuses them."))),
     h("fieldset", null, h("legend", null, "Journal"),
       h("div", { class: "field check" }, jAuto, h("label", { for: "s-jauto" }, "Save every answered question to the client's Journal automatically"),
-        h("small", { class: "hint" }, "On by default. When off, each answer shows a “Save to journal” button instead. Saved in data\\clients.sqlite on this computer."))),
-    h("fieldset", null, h("legend", null, "Local AI (Ask tab)"),
+        h("small", { class: "hint" }, "On by default. When off, each answer shows a “Save to journal” button instead." + (guest ? " Kept only for your guest session." : " Saved in data\\clients.sqlite on this computer.")))),
+    h("fieldset", { hidden: !!guest, style: guest ? "display:none" : null }, h("legend", null, "Local AI (Ask tab)"),
       h("div", { class: "field check" }, llmOn, h("label", { for: "s-llm-on" }, "Use the local AI for typed questions"),
         h("small", { class: "hint" }, "The AI only understands the question and words the answer; verdicts and dates always come from the rules. Everything stays on this computer.")),
       h("div", { class: "grid-2" },

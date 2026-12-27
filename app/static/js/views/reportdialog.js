@@ -1,5 +1,6 @@
 // "PDF report" panel for a client: pick analyses from this browser session and the parts to include,
 // then download a PDF made offline by headless Edge (fallback: the browser's Print dialog).
+import { guest } from "../site.js";
 import { api } from "../api.js";
 import { clear, fmtIso, h, notice, spinner, storageGet } from "../util.js";
 import { sessionAnalyses } from "../session.js";
@@ -33,7 +34,7 @@ export function reportPanel(client) {
           `${fmtIso(e.created_at)} — ${e.question || e.event_label}: ${e.verdict_phrase}`)))) : null,
       h("fieldset", null, h("legend", null, "Each ticked analysis"),
         h("div", { class: "inline-row wrap" }, parts.map(({ cb, label }) => h("span", { class: "field check" }, cb, h("label", { for: cb.id }, label))))),
-      msg, h("div", { class: "actions" }, printBtn, go));
+      msg, h("div", { class: "actions" }, printBtn, guest ? null : go));
 
     async function journalItems() {
       const out = [];

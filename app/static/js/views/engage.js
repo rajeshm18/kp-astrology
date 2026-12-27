@@ -3,6 +3,7 @@
 // open the Ask tab pre-filled. ctx = { selectTab(id), prefillAsk(text), openReport(), openYearly(), dashaNow }.
 import { clear, fmtIso, h } from "../util.js";
 import { DISCOVER, DISCOVER_INTRO, DISCOVER_TITLE, ILLUSTRATIONS } from "../content/discover.js";
+import { here } from "../site.js";
 import { OFFER, OFFER_INTRO, OFFER_TITLE } from "../content/offer.js";
 import { icon } from "./asknext.js";
 
@@ -111,7 +112,7 @@ export function offerPanel(ctx) {
   function grid() {
     const links = {};
     clear(root).append(h("div", { class: "eg-head" }, h("h2", { class: "eg-title" }, OFFER_TITLE),
-      h("p", { class: "eg-intro" }, OFFER_INTRO)),
+      h("p", { class: "eg-intro" }, here(OFFER_INTRO))),
       h("div", { class: "eg-tiles" }, OFFER.map((o) => {
         const more = h("a", { href: "#", class: "eg-more", onClick: (ev) => { ev.preventDefault(); lastOpener = o.id; detail(o); } },
           "Explain more →", h("span", { class: "sr-only" }, ` about ${o.title}`));
@@ -130,7 +131,7 @@ export function offerPanel(ctx) {
       h("div", { class: "eg-detail-head" }, h("div", null, title, h("p", { class: "eg-lead" }, o.promise)),
         icon(o.icon, "eg-tile-ic eg-big")),
       h("div", { class: "eg-secs" },
-        h("section", { class: "eg-sec" }, h("h4", null, "What it covers"), h("p", null, x.covers)),
+        h("section", { class: "eg-sec" }, h("h4", null, "What it covers"), h("p", null, here(x.covers))),
         h("section", { class: "eg-sec" }, h("h4", null, "Questions it answers"), h("ul", null, x.events.map((e) => h("li", null, e)))),
         h("section", { class: "eg-sec" }, h("h4", null, "How to use it"), h("ol", null, x.how.map((e) => h("li", null, e))))),
       tryRow(ctx, x.try, x.ask)));

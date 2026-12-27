@@ -5,6 +5,7 @@
 // ask: [ready-made questions that open the Ask tab pre-filled] }.
 // "{DASHA_NOW}" in item 8 is replaced with this client's running periods from the loaded chart.
 // Tone: warm and curious, but truthful — guidance, not certainty; nothing about remedies.
+import { guest } from "../site.js";
 
 export const DISCOVER_TITLE = "Discover what your horoscope can tell you";
 export const DISCOVER_INTRO = "Thirteen questions people often ask. Open one to read a short answer, then “Know more” for the full picture.";
@@ -306,6 +307,25 @@ export const DISCOVER = [
     },
   },
 ];
+
+// The public guest version stores data on a server and uses a cloud AI, so its privacy answer is different.
+if (guest) {
+  Object.assign(DISCOVER.find((d) => d.id === "privacy"), {
+    a: `There is no sign-up. What you enter is kept on this website’s server for your visit and deleted after ${guest.hours} hours without use. Typed questions are sent to a cloud AI service.`,
+    detail: {
+      title: "What happens to your data",
+      lead: "This is the public guest version. For complete privacy, install the free app on your own computer instead.",
+      ill: "lock",
+      sections: [
+        { h: "Where things are kept", p: `Charts, records and the journal are kept on this website’s server, in a space tied to a cookie in your browser. They are deleted after ${guest.hours} hours without use, or when the site restarts on a new machine. The people who run the server can technically read them.` },
+        { h: "The cloud AI", p: "A typed question and the rule engine’s findings are sent to a cloud AI service. The app does not send saved names, birth details or notes, but anything you type into a question goes with it, so leave private details out." },
+        { h: "Who can see it", p: "Other visitors cannot see your records. Anyone who can use this browser can, until the session expires." },
+        { h: "Deleting and keeping", p: "Delete a person from the Clients page to remove their records at once. Nothing is backed up: save reports as PDF if you want to keep them." },
+      ],
+      try: { tab: "offer", label: "See what we offer" },
+    },
+  });
+}
 
 // One-line everyday themes of the nine planets (the same words as "Traditional themes" above). Used by
 // the Timeline tab's "your current period" card. In KP what a period brings depends mainly on the houses

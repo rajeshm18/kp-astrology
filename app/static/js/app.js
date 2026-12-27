@@ -8,6 +8,7 @@ import { transitsView } from "./views/transits.js";
 import { aboutView } from "./views/about.js";
 import { initTheme, initThemePicker, toggleDark } from "./theme.js";
 import { api } from "./api.js";
+import { guest } from "./site.js";
 import { ANSWER_LANGS, UI_LANGS, initI18n, setAnswerSetting, setUiLang, uiLang, answerSettingValue } from "./i18n.js";
 
 const main = document.getElementById("view");
@@ -87,6 +88,14 @@ function langPickers() {
 document.getElementById("theme-toggle").addEventListener("click", toggleDark);
 initThemePicker(document.getElementById("theme-select"));
 initTheme();
+
+if (guest) {
+  main.before(h("p", { class: "guest-note no-print", role: "note" },
+    `Guest version: no sign-up. What you enter is kept on this website’s server and deleted after ${guest.hours} hours without use. ` +
+    "Typed questions are sent to a cloud AI service, so leave names and private details out of them."));
+  document.querySelector(".footer").textContent = "KP Astrology · Place data © GeoNames (www.geonames.org), CC BY 4.0 · Swiss Ephemeris · ";
+  document.querySelector(".footer").append(h("a", { href: "https://github.com/rajeshm18/kp-astrology", rel: "noopener noreferrer" }, "Source code (AGPL)"));
+}
 
 window.addEventListener("hashchange", render);
 initI18n(api).then(() => { langPickers(); render(); });

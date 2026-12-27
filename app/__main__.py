@@ -9,6 +9,7 @@ from pathlib import Path
 
 import uvicorn
 
+from .public import Config
 from .server import create_app
 
 
@@ -18,6 +19,12 @@ def main():
     ap.add_argument("--data-dir", default=os.environ.get("KP_DATA_DIR") or None,
                     help="folder with clients.sqlite and settings.json (default: data/)")
     a = ap.parse_args()
+    public = Config()
+    if public.host:          # public guest version: listen for the host's proxy; data/clients.sqlite is not used
+        port = int(os.environ.get("PORT") or a.port)
+        print(f"KP Astrology (public guest version) for {public.host} on port {port}")
+        uvicorn.run(create_app(public=public), host="0.0.0.0", port=port, log_level="warning")
+        return
     kw = {}
     if a.data_dir:
         d = Path(a.data_dir).resolve()

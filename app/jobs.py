@@ -5,6 +5,7 @@ stay fetchable for JOB_TTL seconds. Nothing is written to disk.
 """
 from __future__ import annotations
 
+import contextvars
 import secrets
 import threading
 import time
@@ -48,7 +49,8 @@ class Jobs:
         if wait:
             run()
         else:
-            threading.Thread(target=run, daemon=True).start()
+            # the thread keeps the request's context (which guest's data it may read)
+            threading.Thread(target=contextvars.copy_context().run, args=(run,), daemon=True).start()
         return jid
 
     def get(self, jid: str) -> Optional[dict]:

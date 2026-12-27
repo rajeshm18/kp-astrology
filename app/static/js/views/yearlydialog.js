@@ -1,6 +1,7 @@
 // "Yearly forecast" panel (batch 2): choose the first month and the topics, then a 12-month PDF booklet is
 // made on this computer (headless Edge, as the PDF report; fallback: the printable page and the browser's
 // Print dialog). The booklet is built by kp_rules/yearly.py on the server, as a background job.
+import { guest } from "../site.js";
 import { api } from "../api.js";
 import { clear, h, notice, spinner } from "../util.js";
 
@@ -32,13 +33,13 @@ export function yearlyPanel(client) {
       h("p", { class: "small muted" }, "Twelve months from the month you choose: a cover with your header, a one-page year overview (the dasha periods crossing the year and the life areas each brings into focus), then one page per month — the periods running, the areas in focus, any timing windows for the chosen topics, and a short paragraph in plain words. It ends with questions worth asking this year and the disclaimer."),
       h("div", { class: "grid-2" },
         h("div", { class: "field" }, h("label", { for: month.id }, "First month"), month, h("small", { class: "hint" }, "Default: next month.")),
-        h("div", { class: "field" }, h("span", { class: "label" }, "Wording"),
+        h("div", { class: "field", hidden: !!guest }, h("span", { class: "label" }, "Wording"),
           h("div", { class: "field check" }, polish, h("label", { for: polish.id }, "Polish the monthly paragraphs with the local AI (checked; the app's own text is used if a draft fails)")),
           polishNote)),
       h("fieldset", null, h("legend", null, "Topics for the timing windows"),
         h("div", { class: "inline-row wrap" }, checks.map(({ cb, label }) => h("span", { class: "field check" }, cb, h("label", { for: cb.id }, label)))),
         h("small", { class: "hint" }, "Marriage and studies are off by default — tick them when they apply to this client. Sensitive topics are never included.")),
-      msg, h("div", { class: "actions" }, printBtn, go));
+      msg, h("div", { class: "actions" }, printBtn, guest ? null : go));
     api.llmStatus().then((s) => {
       const ok = s.state === "ready" || s.state === "idle";
       polish.disabled = !ok;

@@ -40,6 +40,7 @@ from kp_rules.i18n import answer_lang
 from . import family as fam
 from . import journal as jr
 from . import pdfreport
+from . import public as pub
 from .clients import ClientStore
 from .jobs import Jobs
 from .timeline import timeline_data
@@ -695,13 +696,20 @@ class TeaserIn(BaseModel):
 
 
 def create_app(clients_db: Path = DATA / "clients.sqlite", settings_path: Path = DATA / "settings.json",
-               places_db: Path = PLACES_DB, llm_factory=None, pdf_renderer=None) -> FastAPI:
+               places_db: Path = PLACES_DB, llm_factory=None, pdf_renderer=None,
+               public: Optional[pub.Config] = None) -> FastAPI:
     """llm_factory(settings_dict) -> client with chat/stream_chat/health/warmup (tests inject a fake).
-    pdf_renderer(url) -> PDF bytes (default: headless Edge; tests inject a fake)."""
+    pdf_renderer(url) -> PDF bytes (default: headless Edge; tests inject a fake).
+    public: serve strangers over the internet, each with their own temporary data (app/public.py)."""
+    guests = pub.Guests(public) if public else None
+    if public and pdf_renderer is None:
+        def pdf_renderer(url):          # no server-side browser: the visitor's own Print dialog makes the PDF
+            raise pdfreport.PDFError("use your browser's Print dialog to save as PDF")
     pdf_renderer = pdf_renderer or pdfreport.render_pdf
     app = FastAPI(title="KP Astrology", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
-    store = ClientStore(clients_db)
-    settings_store = SettingsStore(settings_path)
+    store = pub.Proxy(0) if public else ClientStore(clients_db)
+    settings_store = pub.Proxy(1) if public else SettingsStore(settings_path)
+    allowed_hosts = ALLOWED_HOSTS | ({public.host} if public else set())
     places = PlaceIndex(places_db)
     app.state.clients, app.state.settings, app.state.places = store, settings_store, places
     drafts = jr.DraftCache()                   # unsaved journal entries (autosave switched off)
@@ -711,20 +719,39 @@ def create_app(clients_db: Path = DATA / "clients.sqlite", settings_path: Path =
         c = LLMClient(s["llm_base_url"], s["llm_model"])
         c.ensure_model()                    # saved model deleted from LM Studio -> use the best one that is there
         return c
+    if public:
+        llm_factory = llm_factory or (lambda _s: pub.CloudLLM(public, guests.limits))
     llm_factory = llm_factory or _default_llm
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
         host = (request.headers.get("host") or "").rsplit(":", 1)[0].strip("[]")
-        if host not in ALLOWED_HOSTS:          # DNS-rebinding protection: local use only
+        if host not in allowed_hosts:          # DNS-rebinding protection
             return JSONResponse({"detail": "forbidden host"}, status_code=403)
         origin = request.headers.get("origin")
-        if origin and origin != "null" and urlsplit(origin).hostname not in ALLOWED_HOSTS:
+        if origin and origin != "null" and urlsplit(origin).hostname not in allowed_hosts:
             return JSONResponse({"detail": "cross-origin request refused"}, status_code=403)
         if request.method in ("POST", "PUT", "PATCH") and request.url.path.startswith("/api/"):
             if not (request.headers.get("content-type") or "").startswith("application/json"):
                 return JSONResponse({"detail": "Content-Type must be application/json"}, status_code=415)
+        sid = pub.session_id(request) if public else ""
+        if public and request.url.path.startswith("/api/"):
+            size = request.headers.get("content-length", "")
+            if request.method in ("POST", "PUT", "PATCH") and not (size.isdigit() and int(size) <= pub.MAX_BODY):
+                return JSONResponse({"detail": "request too large"}, status_code=413)
+            try:
+                ip = pub.client_ip(request)
+                # report jobs are fetched by their own secret token and need no guest data
+                if not request.url.path.startswith("/api/report/jobs/"):
+                    pub.current.set(guests.stores(sid, ip))
+                guests.check(ip, request.method, request.url.path)
+            except pub.Refused as e:
+                return JSONResponse({"detail": e.detail}, status_code=e.status)
         resp = await call_next(request)
+        if public:          # sent every time, so it expires only after the same idle time as the data
+            # lax, not strict: arriving from a link elsewhere must not replace the visitor's cookie
+            resp.set_cookie(pub.COOKIE, sid, max_age=int(public.hours * 3600), httponly=True, samesite="lax",
+                            secure=public.host not in ALLOWED_HOSTS)
         resp.headers["Content-Security-Policy"] = CSP
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Referrer-Policy"] = "no-referrer"
@@ -1439,7 +1466,7 @@ def create_app(clients_db: Path = DATA / "clients.sqlite", settings_path: Path =
         allow_sens = bool(s.get("show_sensitive_events"))
         base = str(request.base_url).rstrip("/")
         ylang = answer_lang(s.get("llm_language"))
-        polish = req.polish and llm_status(s)["state"] in ("idle", "ready") and ylang == "en"   # AI polish: English only
+        polish = req.polish and not public and llm_status(s)["state"] in ("idle", "ready") and ylang == "en"   # AI polish: English only
 
         def run(progress):
             data = chart_payload(c)
@@ -1605,6 +1632,12 @@ def create_app(clients_db: Path = DATA / "clients.sqlite", settings_path: Path =
         out = {"enabled": bool(s["llm_enabled"]), "base_url": s["llm_base_url"], "model": s["llm_model"],
                "language": s["llm_language"], "languages": list(LLM_LANGUAGES), "reachable": False,
                "models": [], "model_available": False, "model_loaded": False, "state": "disabled", "hint": ""}
+        if public and s["llm_enabled"]:      # no health calls to the cloud: they would cost quota and time
+            ok = bool(public.llm_key)
+            out.update(base_url="", model=public.llm_model, reachable=ok, model_available=ok, model_loaded=ok,
+                       state="ready" if ok else "not_running",
+                       hint="Cloud AI ready." if ok else "The site's AI key is not set up yet.")
+            return out
         if not s["llm_enabled"]:
             out["hint"] = "Local AI is switched off in Settings. The Predictions tab works without it."
             return out
@@ -1798,6 +1831,7 @@ def create_app(clients_db: Path = DATA / "clients.sqlite", settings_path: Path =
     @app.get("/api/about")
     def about():
         return {"places_db": places.available, "defaults": DEFAULTS,
+                "public": {"hours": public.hours, "ai_per_day": public.ai_per_ip} if public else None,
                 "attribution": "Place data: GeoNames (www.geonames.org), licensed CC BY 4.0. "
                                "Ephemeris: Swiss Ephemeris (pysweph)."}
 

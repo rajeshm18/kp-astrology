@@ -1,0 +1,12 @@
+# never send personal data or local files into the image
+data/*
+!data/geonames
+reference
+**/*.sqlite
+!sample/clients.sqlite
+.git
+.venv
+.claude
+.env
+**/__pycache__
+.pytest_cache

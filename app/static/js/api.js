@@ -27,7 +27,7 @@ async function request(method, path, body) {
   try {
     res = await fetch(path, opts);
   } catch (e) {
-    throw new ApiError("Cannot reach the local server. Is it still running? (start.bat)", 0, null);
+    throw new ApiError("Cannot reach the server. Is it still running?", 0, null);
   }
   let data = null;
   try { data = await res.json(); } catch { /* empty body */ }
@@ -127,7 +127,7 @@ async function askStream(id, body, onEvent, signal) {
     });
   } catch (e) {
     if (e.name === "AbortError") throw e;
-    throw new ApiError("Cannot reach the local server. Is it still running? (start.bat)", 0, null);
+    throw new ApiError("Cannot reach the server. Is it still running?", 0, null);
   }
   const type = res.headers.get("content-type") || "";
   if (!res.ok || !type.startsWith("text/event-stream")) {
