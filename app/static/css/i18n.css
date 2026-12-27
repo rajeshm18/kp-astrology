@@ -1,0 +1,40 @@
+/* Batch 3b - Hindi (Devanagari) and Kannada text. Applies wherever the language is hi / kn: the whole page when
+   the menus language is Hindi / Kannada (<html lang>), and every client-answer block marked with its own lang.
+   Fonts: Nirmala UI (on every Windows PC; Devanagari and Kannada) first, then other system fallbacks - no
+   downloaded fonts. Decorative Latin faces, italics, small capitals, upper-casing and letter-spacing are switched
+   off for Indic text because they break or distort conjuncts. */
+:lang(hi), :lang(kn) {
+  --font: "Nirmala UI", "Mangal", "Tunga", "Noto Sans Devanagari", "Noto Sans Kannada", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Nirmala UI", "Mangal", "Tunga", "Noto Sans Devanagari", "Noto Sans Kannada", "Segoe UI", system-ui, sans-serif;
+  --head-style: normal;
+}
+:lang(hi) *, :lang(kn) *, :lang(hi), :lang(kn) {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-variant: normal !important;
+}
+:lang(hi) :is(h1, h2, h3, h4, .fr-phrase, .ng-nm, .brand), :lang(kn) :is(h1, h2, h3, h4, .fr-phrase, .ng-nm, .brand) {
+  font-style: normal !important;
+  font-family: var(--font-heading) !important;
+}
+:lang(hi) .fr-meaning, :lang(kn) .fr-meaning, :lang(hi) .fr-basis, :lang(kn) .fr-basis { line-height: 1.7; }
+:lang(hi) :is(p, li, dd, .hint, small), :lang(kn) :is(p, li, dd, .hint, small) { overflow-wrap: anywhere; }
+/* tab rows may wrap to more lines; tabs stay bold buttons */
+:lang(hi) .tab, :lang(kn) .tab { white-space: normal; font-family: var(--font) !important; }
+
+/* top-bar language switchers (compact) */
+.lang-picks { display: inline-flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
+.lang-pick { display: inline-flex; align-items: center; gap: .25rem; font-size: .78rem; color: var(--topbar-ink, inherit); }
+.lang-pick select { font: inherit; font-size: .8rem; padding: .1rem .25rem; max-width: 9.5rem; }
+.lang-pick-label { opacity: .85; }
+@media (max-width: 700px) { .lang-pick-label { display: none; } .lang-pick select { max-width: 7rem; } }
+@media print { .lang-picks { display: none; } }
+
+/* Hindi / Kannada words are longer: keep each top-bar item on one line and let the bar wrap instead */
+.topbar { flex-wrap: wrap; row-gap: .35rem; }
+.topbar .brand, .topbar .nav a, #theme-toggle { white-space: nowrap; }
+.topbar .nav { flex-wrap: wrap; }
+@media (max-width: 1500px) { :lang(hi) .topbar .theme-pick-label, :lang(kn) .topbar .theme-pick-label,
+  :lang(hi) .topbar .lang-pick-label, :lang(kn) .topbar .lang-pick-label { display: none; } }
+/* with the two language pickers the bar is three rows on a phone: do not keep it pinned over the page there */
+@media (max-width: 700px) { .topbar { position: static !important; } }

@@ -1,0 +1,143 @@
+/* Batch 1: Timeline, Journal, Family and the Share card dialog.
+   Only the app's theme tokens are used, so all seven themes style these screens. The planet colours
+   on the timeline come from navagraha.js (set inline as --pc / --pc-ink, like the Navagraha strip). */
+
+/* ---------- shared */
+.b1-left { justify-content: flex-start; }
+.b1-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .6rem; }
+.b1-jnote { display: inline-flex; align-items: center; gap: .4rem; }
+.b1-nw { white-space: nowrap; }
+
+/* ---------- Timeline */
+.b1-timeline > * + * { margin-top: .8rem; }
+.b1-timeline .section-title:first-child { margin-top: 0; }
+.b1-scroll { overflow-x: auto; overflow-y: visible; padding: 0 0 .25rem; border-radius: var(--radius); }
+.b1-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.b1-track { position: relative; min-width: 0; }
+.b1-life { padding-top: 3.1rem; }
+.b1-bar { position: relative; height: 4.4rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: visible; }
+.b1-zoom .b1-bar { height: 3.6rem; }
+.b1-seg {
+  position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 0;
+  padding: 0 .3rem; overflow: hidden; background: var(--pc); color: var(--pc-ink); border: 0; border-right: 2px solid var(--surface);
+  font: inherit; font-size: .72rem; line-height: 1.15; text-align: left; cursor: pointer; white-space: nowrap;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.b1-seg:first-child { border-top-left-radius: var(--radius-sm); border-bottom-left-radius: var(--radius-sm); }
+.b1-seg:last-of-type { border-right: 0; }
+div.b1-seg { cursor: default; }
+.b1-seg-name { font-weight: 700; font-size: .8rem; overflow: hidden; text-overflow: ellipsis; }
+.b1-seg-sub { opacity: .92; overflow: hidden; text-overflow: ellipsis; }
+.b1-seg:hover, .b1-seg:focus-visible { filter: brightness(1.08); z-index: 2; }
+.b1-seg:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+.b1-seg.is-zoom { box-shadow: inset 0 -5px 0 var(--text); }
+.b1-seg.is-now { box-shadow: inset 0 0 0 3px var(--text); }
+.b1-seg.is-zoom.is-now { box-shadow: inset 0 0 0 3px var(--text), inset 0 -7px 0 var(--text); }
+.b1-seg.is-before { opacity: .55; }
+.b1-antara { position: absolute; bottom: -9px; height: 6px; background: var(--text); border-radius: 3px; }
+.b1-now { position: absolute; top: -.4rem; bottom: -.4rem; width: 0; border-left: 3px solid var(--text); z-index: 3; pointer-events: none; }
+.b1-now::after { content: ""; position: absolute; left: -7px; bottom: -6px; border: 6px solid transparent; border-bottom-color: var(--text); }
+.b1-now-label {
+  position: absolute; top: -2.9rem; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: .75rem; font-weight: 700;
+  background: var(--text); color: var(--surface); padding: .05rem .45rem; border-radius: 999px;
+}
+.b1-zoom .b1-now-label { top: auto; bottom: -1.6rem; }
+.b1-zoom { padding-bottom: 1.6rem; }
+.b1-ticks { position: relative; height: 1.4rem; margin-top: .2rem; }
+.b1-tick { position: absolute; top: 0; height: .4rem; border-left: 1px solid var(--muted); }
+.b1-tick:first-child > span { transform: none; }
+.b1-tick > span { position: absolute; top: .35rem; left: 0; transform: translateX(-50%); font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.b1-flags { position: absolute; top: 1.5rem; left: 0; right: 0; height: 1.5rem; }
+.b1-flag {
+  position: absolute; bottom: 0; width: 1.1rem; height: 1.2rem; margin-left: -.1rem; padding: 0; border: 0; cursor: pointer;
+  background: none;
+}
+.b1-flag-tip {
+  display: none; position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: 16rem;
+  white-space: normal; text-align: left; font-size: .78rem; padding: .35rem .55rem; border-radius: var(--radius-sm);
+  background: var(--text); color: var(--surface); z-index: 5;
+}
+.b1-flag::before {                                   /* the flag shape */
+  content: ""; position: absolute; left: 0; bottom: 0; width: 2px; height: 1.2rem; background: var(--accent);
+}
+.b1-flag::after { content: ""; position: absolute; left: 2px; top: 0; border-left: .75rem solid var(--accent); border-top: .32rem solid transparent; border-bottom: .32rem solid transparent; }
+.b1-flag:hover .b1-flag-tip, .b1-flag:focus .b1-flag-tip, .b1-flag:focus-visible .b1-flag-tip { display: block; }
+.b1-flag:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.b1-nowcard { border-left: 6px solid var(--accent); }
+.b1-nowtext { font-size: 1.08rem; line-height: 1.55; margin: 0 0 .5rem; }
+.b1-themes { margin: .2rem 0 .5rem; padding-left: 1.2rem; }
+.b1-table .table tr.b1-row-now > * { background: var(--current); color: var(--current-ink); font-weight: 600; }
+
+/* ---------- Journal */
+.b1-journal > * + * { margin-top: .8rem; }
+.b1-journal .section-title:first-child { margin-top: 0; }
+.b1-track-card h4 { margin-top: 0; }
+.b1-counts { list-style: none; margin: .3rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .92rem; }
+.b1-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.b1-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.b1-entry { padding: 0; overflow: hidden; }
+.b1-jhead {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .2rem 1rem; width: 100%; text-align: left; font: inherit; color: var(--text);
+  background: none; border: 0; padding: .75rem 1rem; cursor: pointer; align-items: baseline;
+}
+.b1-jhead:hover { background: var(--surface-2); }
+.b1-jhead[aria-expanded="true"] { border-bottom: 1px solid var(--border); }
+.b1-jq { font-weight: 600; overflow-wrap: anywhere; }
+.b1-jmeta { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
+.b1-jbody { padding: .8rem 1rem 1rem; }
+.b1-jbody > * + * { margin-top: .8rem; }
+.b1-jactions { justify-content: flex-start; }
+.b1-outcome { border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem 1rem .8rem; margin: 0; background: var(--surface-2); }
+.b1-outcome legend { font-weight: 600; padding: 0 .3rem; }
+.b1-outcome .field { margin-bottom: .5rem; }
+.b1-outcome input[type="radio"] { width: 1.1rem; height: 1.1rem; min-height: 1.1rem; margin: 0; accent-color: var(--accent); }
+.b1-outcome input[type="date"] { max-width: 14rem; }
+.b1-outcome .inline-row .field.check { margin-bottom: .3rem; gap: .35rem; }
+.b1-outcome .actions { justify-content: flex-start; }
+.b1-wcheck:empty { display: none; }
+.b1-wcheck { font-weight: 600; margin: .3rem 0 0; }
+.b1-again:empty { display: none; }
+.b1-again { border-top: 1px dashed var(--border); padding-top: .6rem; }
+
+/* ---------- Family */
+.b1-family > * + * { margin-top: .8rem; }
+.b1-family .section-title:first-child { margin-top: 0; }
+.b1-fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; align-items: start; }
+.b1-fcard > * + * { margin-top: .5rem; }
+.b1-fcard.is-wide { grid-column: 1 / -1; }
+.b1-fhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem; }
+.b1-fhead h4 { margin: 0; font-size: 1.05rem; }
+.b1-facts { font-size: .9rem; }
+.b1-fform .section-title { margin-top: 0; }
+.b1-askbox { margin-top: .6rem; background: var(--surface-2); }
+.b1-askbox select { width: auto; max-width: 100%; flex: 1 1 14rem; }
+.b1-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: .6rem; }
+.b1-col > * + * { margin-top: .6rem; }
+.b1-col .section-title { margin-top: .4rem; font-size: .95rem; }
+.b1-compare .fr-phrase { font-size: 1.35rem; }
+
+/* ---------- Share card dialog */
+.b1-sc-dialog { max-width: min(560px, calc(100vw - 2rem)); width: 100%; }
+.b1-sc-dialog .section-title { margin-top: 0; }
+.b1-sc-preview { display: flex; justify-content: center; margin: .6rem 0; }
+.b1-sc-preview img { width: min(360px, 100%); height: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+
+/* ---------- small screens */
+@media screen and (max-width: 860px) {
+  .b1-life, .b1-zoom { min-width: 820px; }
+  .b1-cols { grid-template-columns: minmax(0, 1fr); }
+  .b1-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b1-filters input { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 560px) {
+  .b1-jhead { grid-template-columns: minmax(0, 1fr); }
+  .b1-jmeta { grid-column: 1; }
+  .b1-filters { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .b1-seg:hover { filter: none; } }
+
+/* ---------- print: plain; the timeline prints as its table, Journal and Family do not print */
+@media print {
+  #panel-journal, #panel-family, .b1-tools, .b1-sc-dialog { display: none !important; }
+  .b1-print-show[hidden] { display: block !important; }
+}

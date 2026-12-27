@@ -1,0 +1,220 @@
+// "What we offer" tab content. Plain data — the owner may edit any text here (keep the structure).
+// Each tile: id, title, promise (one line), icon (key of ICONS in views/asknext.js), detail: { covers,
+// events: [kinds of questions, in everyday words — only events the rule engine really has],
+// how: [steps], try: { tab, label } or { action: "report", label }, ask: [3 sample questions → Ask, pre-filled] }.
+// Only describe what the app does today.
+
+export const OFFER_TITLE = "What we offer";
+export const OFFER_INTRO = "Everything here runs on this computer, from the chart drawing to the answer in plain words.";
+
+export const OFFER = [
+  {
+    id: "kundali", title: "Kundali & charts", icon: "chart",
+    promise: "Your birth chart drawn clearly, in North or South Indian style.",
+    detail: {
+      covers: "A complete KP birth chart: Rasi, KP Bhava (Placidus cusps) and Navamsa drawings, every planet and cusp with its sign, star, sub and sub-sub lord, the panchang of the birth day, Fortuna, the four-step tables and house-wise and planet-wise significators.",
+      events: ["Which sign rises and where each planet sits", "The star, sub and sub-sub lord of every cusp and planet",
+               "Tithi, nakshatra, yoga and karana at birth", "Which planets signify which houses", "What Rahu and Ketu represent in this chart"],
+      how: ["Add a client with birth date, time and place.", "Open the client: the Charts tab shows the drawings.",
+            "Switch between North and South Indian style with one click."],
+      try: { tab: "charts", label: "Open the charts" },
+      ask: ["What does my chart say about my life as a whole?", "How does my career look?", "How will my health be in the coming years?"],
+    },
+  },
+  {
+    id: "marriage", title: "Marriage & relationships", icon: "rings",
+    promise: "Whether marriage is promised, and when the timing is most supportive.",
+    detail: {
+      covers: "Questions of love and partnership, judged from the 7th cusp (5th for a love relationship) with the KP house groupings for each event, plus a check for repeated postponements (Saturn–Moon link). The Matching tab sets two saved charts side by side by KP rules only (no guna milan or Manglik check): each chart’s own promise, the links between the two charts and where their supportive periods overlap.",
+      events: ["Marriage", "A love relationship", "A second marriage", "Risk of separation or divorce",
+               "Your spouse’s career, health or travel (chart turned to the spouse’s house)",
+               "Marriage matching of two saved charts (Matching tab)"],
+      how: ["Ask in your own words in the Ask tab, or pick Relationships in Predictions.",
+            "Read the answer in everyday words and the best window in plain dates.",
+            "Use the “Ask next” questions to look at related matters.",
+            "For two charts together, open the Matching tab and choose the partner."],
+      try: { tab: "matching", label: "Open Matching" },
+      ask: ["When will I get married?", "Is love on the horizon for me?", "How will my spouse's career go?"],
+    },
+  },
+  {
+    id: "career", title: "Career & business", icon: "briefcase",
+    promise: "Job change, promotion, salary and business — and when they are supported.",
+    detail: {
+      covers: "Work questions judged mainly from the 10th cusp (2nd for salary, 7th for business) with cross-checks from supporting cusps, and timing from your dasha periods.",
+      events: ["Career prospects in general", "Changing jobs", "A promotion", "A rise in fixed salary",
+               "A government job", "Starting a business", "Whether the present job is at risk"],
+      how: ["Ask “When will I change my job?” in the Ask tab, or choose Career in Predictions.",
+            "Set a different range of years under Options if you want to look further ahead.",
+            "For a family member, choose them under “Question is about”."],
+      try: { tab: "ask", label: "Ask a career question" },
+      ask: ["When is the right time to change jobs?", "Is a promotion on the way for me?", "When could I start a business?"],
+    },
+  },
+  {
+    id: "money", title: "Money & property", icon: "coins",
+    promise: "Wealth, a home, a vehicle or a loan — what the chart supports, and when.",
+    detail: {
+      covers: "Financial questions judged from the 2nd, 4th and 6th cusps with their own house groupings: what helps (for example gains and fulfilment of a wish) and what works against (for example loss of ownership).",
+      events: ["A gain in wealth", "Buying a home or property", "Selling property", "Buying a vehicle", "Getting a loan approved"],
+      how: ["Ask in plain words, for example “When can I buy a flat?”", "Look at the best window and the most focused stretch inside it.",
+            "Use the follow-up questions to check the loan or the vehicle next."],
+      try: { tab: "predict", label: "Open Predictions" },
+      ask: ["When could I buy a home?", "Will a loan come through easily for me?", "Will my wealth grow over the next five years?"],
+    },
+  },
+  {
+    id: "health", title: "Health & well-being", icon: "pulse",
+    promise: "Supportive and sensitive periods for health, and when recovery is favoured.",
+    detail: {
+      covers: "Health questions judged from the 1st cusp, with a check of the badhaka (obstruction) house. Answers are guidance only and never replace a doctor’s advice. A sensitive longevity check exists but stays hidden unless it is switched on in Settings.",
+      events: ["Overall health in the years ahead", "Periods when illness needs extra care", "Whether an operation is shown",
+               "Recovery from an illness", "A parent’s or child’s health (chart turned to their house)"],
+      how: ["Ask calmly in your own words; the answer will be honest and kind.", "Read “What to watch” and “What to do meanwhile” in the answer.",
+            "Always follow medical advice."],
+      try: { tab: "ask", label: "Ask about health" },
+      ask: ["How will my health be in the coming years?", "When could I recover fully?", "How will my mother's health be?"],
+    },
+  },
+  {
+    id: "children", title: "Children & education", icon: "book",
+    promise: "The birth of a child, studies and exams — for you or for your children.",
+    detail: {
+      covers: "Childbirth is judged from the 5th cusp in a woman’s chart and the 11th in a man’s (the client’s gender is needed). Studies use the 4th cusp for school education and the 9th for higher studies.",
+      events: ["The birth of a child", "Success in studies", "Passing an exam",
+               "Your child’s studies, exams or career (chart turned to the 5th house)"],
+      how: ["Make sure the client’s gender is set for childbirth questions.", "Ask about yourself or say “my son” / “my daughter”.",
+            "Pick higher studies (9th cusp) in Predictions when that is what you mean."],
+      try: { tab: "ask", label: "Ask about children or studies" },
+      ask: ["When could I be blessed with a child?", "How will my son's studies go?", "Will I clear the next big exam?"],
+    },
+  },
+  {
+    id: "abroad", title: "Foreign travel & settlement", icon: "plane",
+    promise: "A trip abroad or a life abroad — what the chart shows and when.",
+    detail: {
+      covers: "Judged from the 12th cusp (foreign lands) with the 3rd and 9th (journeys); settling abroad also weighs the pull of home (4th) and family (1st, 11th).",
+      events: ["Travel abroad", "Settling abroad", "A family member’s travel or settlement (chart turned to their house)"],
+      how: ["Ask “Will I go abroad in the next 3 years?” in the Ask tab.", "Look at the best window and plan documents around it.",
+            "Compare a trip with settling abroad — they are judged differently."],
+      try: { tab: "predict", label: "Open Predictions" },
+      ask: ["Is a trip abroad on the cards for me?", "Could I settle abroad?", "Will my child go abroad for studies?"],
+    },
+  },
+  {
+    id: "horary", title: "Horary (ask by number)", icon: "calendar",
+    promise: "Pick a number from 1 to 249 and ask one sincere question — no birth time needed.",
+    detail: {
+      covers: "A KP horary chart cast for the moment and place of judgement, with the ascendant at the start of sub number N of the 249 table. The same rules judge the question; a retrograde deciding star lord puts the matter on hold, and the ruling planets of the moment confirm the timing.",
+      events: ["Any single defined event, for example a job change, a sale or a journey", "Questions when the birth time is not known",
+               "A second view beside the birth chart"],
+      how: ["Open the Horary tab (or Quick horary in the top menu for someone without a record).", "Enter the number, keep the moment as “now”, and cast.",
+            "Judge it in Predictions or Ask inside the horary section; save the record if you wish."],
+      try: { tab: "horary", label: "Open Horary" },
+      ask: [],
+    },
+  },
+  {
+    id: "dasha", title: "Timing by dasha", icon: "up",
+    promise: "The months when an event is best supported, from your own planetary periods.",
+    detail: {
+      covers: "The Vimshottari dasha down to prana level, and for every question the dasha–bhukti–antara period that supports it most, with finer sookshma stretches inside it.",
+      events: ["The period running now and when it ends", "The best window for a chosen event in a chosen range of years",
+               "Secondary supportive windows", "Whether a past date matched the chart (postdiction)"],
+      how: ["Open the Dasha tab to see the running periods.", "Ask a “when” question in Ask or Predictions.",
+            "Change the range under Options to look further ahead."],
+      try: { tab: "dasha", label: "Open Dasha" },
+      ask: ["When will I get a new job?", "When is the best time to buy property?", "What does my chart say about my life as a whole?"],
+    },
+  },
+  {
+    id: "timeline", title: "Life timeline", icon: "calendar",
+    promise: "Your whole life as one picture of planetary periods, with “You are here”.",
+    detail: {
+      covers: "A coloured ribbon of the Vimshottari mahadashas from birth to the end of the 120-year cycle, with ages, a marker for today, the bhuktis of any period you click, and the running period described in plain words. Best windows of questions saved in the Journal appear as small flags. The dates are the dasha’s own — nothing new is predicted on this page.",
+      events: ["Which period is running now and until when", "Which periods lie ahead, and at what age", "Where the best windows of saved questions fall in a lifetime"],
+      how: ["Open the Timeline tab.", "Click a period to see its bhuktis; use “Show as table” for the dates in a list.", "Ask about a specific matter in Predictions or Ask to see what a period supports."],
+      try: { tab: "timeline", label: "Open the Timeline" },
+      ask: ["What does my chart say about my life as a whole?"],
+    },
+  },
+  {
+    id: "journal", title: "Question journal", icon: "book",
+    promise: "Every answer kept, so you can look back and see what happened.",
+    detail: {
+      covers: "Each question answered for a client is saved on this computer with the answer exactly as it was given. Later you can note whether it happened, and the app shows whether the date fell inside the window that was given — a plain date check. A short track record counts the outcomes you record.",
+      events: ["Questions asked at earlier visits and their answers", "Whether an event happened inside the predicted window", "The same question asked again with today’s date"],
+      how: ["Ask in Predictions or Ask — answers are saved automatically (this can be switched off in Settings).", "Open the Journal tab and click an entry.", "Use “Did it happen?” when you know the outcome, or “Ask again now”."],
+      try: { tab: "journal", label: "Open the Journal" },
+      ask: [],
+    },
+  },
+  {
+    id: "family", title: "Family view", icon: "home",
+    promise: "Link spouse, parents, children and siblings, and compare readings.",
+    detail: {
+      covers: "Relatives are linked to the client — another saved client or someone without birth details. Each card shows their lagna, Moon star and running period. A question about a relative can be read from their own chart and from the client’s chart turned to the relative’s house, shown side by side and never merged.",
+      events: ["A relative’s running period", "A question about a relative from their own chart", "The same question from the client’s chart (spouse 7th, mother 4th, father 9th, child 5th …)"],
+      how: ["Open the Family tab and press “+ Add a relative”.", "Choose the relation and a saved client, or type a name.", "Use “Ask about them” or “Check from … chart too”."],
+      try: { tab: "family", label: "Open Family" },
+      ask: ["How will my son's studies go?", "How will my spouse's career go?"],
+    },
+  },
+  {
+    id: "transits", title: "Transits", icon: "globe",
+    promise: "Where the planets are on any date, set against your birth chart.",
+    detail: {
+      covers: "Planet positions for any date and time with their sign, star and sub lords, the house of the birth chart each one falls in, and — inside a best window — the dates when the Sun and Moon pass through supporting positions.",
+      events: ["Today’s planets against the birth chart", "Any date you want to look at", "Sun and Moon dates inside a best window (for the astrologer)"],
+      how: ["Open the Transits tab and choose a date.", "Compare with the houses that matter for your question.", "Use it alongside the dasha window, not instead of it."],
+      try: { tab: "transits", label: "Open Transits" },
+      ask: [],
+    },
+  },
+  {
+    id: "today", title: "Today for you", icon: "calendar",
+    promise: "A short note on which areas of life the day brings into focus for this chart.",
+    detail: {
+      covers: "For any date: the dasha periods running, the day lord, the Moon’s sign, star and sub, and the ruling planets of the moment. The app compares the houses the Moon’s star and sub lords signify in this birth chart with those of the running antara and sookshma lords; where they agree, those life areas are in focus. Shown as two or three plain sentences and three small “good for / take care with” notes, with the working underneath for the astrologer. It describes the day’s tendencies, not events — no lucky numbers or colours.",
+      events: ["Which areas of life are in focus today", "What the day is good for, and what to go gently with", "The week ahead at a glance", "Whether the ruling planets of the moment echo the running period"],
+      how: ["Open a client: the “Today for you” card is above the tabs (click its title to fold it away).", "Open the Today tab for another date, the previous or next day and the week ahead.", "Use the three questions under the note to go deeper in Ask."],
+      try: { tab: "today", label: "Open Today" },
+      ask: [],
+    },
+  },
+  {
+    id: "muhurat", title: "Muhurat finder", icon: "calendar",
+    promise: "Good moments within a chosen range to begin a marriage, a move, a job, a journey and more.",
+    detail: {
+      covers: "Choose the event, a range of up to 90 days and the place. The birth chart’s promise for the event is checked first. Then every few minutes of the range is examined: the sub lord of the rising degree at that moment must connect to the event’s supporting houses and to none of the opposing ones, from the start of the window to its end. Windows are ranked with a fixed score that also weighs the event’s own house, the Moon and this client’s running dasha period, and each one comes with a reason in plain words and the working for the astrologer. A window is the moment to begin — the first act, such as signing or stepping in; what follows may continue after it.",
+      events: ["A marriage ceremony", "A house-warming or property registration", "Starting a business", "Joining a new job",
+               "Taking delivery of a vehicle", "Starting a journey abroad", "A planned medical procedure (judged for recovery; doctors decide the timing)"],
+      how: ["Open the Muhurat tab and choose the event, the dates and the place.", "Keep “Daytime only” ticked or include the night; untick weekdays you cannot use.", "Save a window to the Journal or send it as a share card."],
+      try: { tab: "muhurat", label: "Open Muhurat" },
+      ask: [],
+    },
+  },
+  {
+    id: "yearly", title: "Yearly forecast booklet", icon: "book",
+    promise: "Twelve months ahead in a printed booklet — the periods, the areas in focus and the timing windows.",
+    detail: {
+      covers: "A PDF booklet made on this computer: a cover with your header, a one-page year overview (the dasha periods crossing the year and the life areas each one brings into focus, and the main topics with their answer for the year), then every month — the periods running, the areas in focus, any timing windows for career, property, wealth, health, travel (and marriage or studies when you tick them) and a short paragraph in plain words. It ends with questions worth asking this year and the disclaimer.",
+      events: ["The year’s dasha periods in one picture", "Which areas of life each month brings into focus", "The months that fall in the engine’s timing windows for the main topics", "Questions to take up at the next visit"],
+      how: ["Press “Yearly forecast” at the top of the client page.", "Choose the first month (next month by default) and the topics.", "Download the PDF; if Edge cannot print, the printable page opens for “Save as PDF”."],
+      try: { action: "yearly", label: "Make a yearly forecast" },
+      ask: [],
+    },
+  },
+  {
+    id: "pdf", title: "PDF reports & share cards", icon: "book",
+    promise: "A clean A4 report to keep, or one answer as a picture for WhatsApp.",
+    detail: {
+      covers: "The client’s charts and any analyses from this visit or the Journal, each with its everyday answer, both paragraphs, the timing in plain dates and the disclaimer; the technical working can be included. A share card turns one answer into a portrait picture (verdict, best time, a short extract, your header) in the colours of the current theme. Both are made on this computer; nothing is uploaded.",
+      events: ["The answers you chose from this session or the Journal", "Charts in your preferred style", "Your name or business header (set once in Settings)", "One answer as a picture to send on WhatsApp"],
+      how: ["Ask your questions in Predictions or Ask.", "Press “PDF report”, tick the analyses you want, and download.",
+            "Or press “Share card” under an answer, then “Download image” or “Copy image”."],
+      try: { action: "report", label: "Open PDF report" },
+      ask: [],
+    },
+  },
+];

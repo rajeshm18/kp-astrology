@@ -1,0 +1,372 @@
+/* KP Astrology - visual themes (loaded after app.css).
+   <html data-theme="light" | "dark">  -> 1 Classic Slate (app.css tokens; the only theme with a dark toggle)
+   <html data-theme="temple">          -> 2 Navagraha Temple
+                    "cosmic"           -> 3 Cosmic Night
+                    "royal"            -> 4 Royal Heritage
+                    "rose"             -> 6 Rose Dawn
+                    "stars"            -> 7 Little Stars
+                    "sandal"           -> 9 Sandal & Jade
+   Everything below is SCREEN ONLY: printing and the PDF report (report.html does not load this file)
+   always use the plain app.css print tokens. Fonts are system stacks only; art is inline SVG/CSS. */
+
+/* =====================================================================
+   Shared components (all themes, Classic included)
+   ===================================================================== */
+@media screen {
+  /* ---- top-bar theme dropdown */
+  .theme-pick { display: inline-flex; align-items: center; gap: .4rem; color: var(--topbar-muted); font-size: .85rem; white-space: nowrap; }
+  .theme-pick select { width: auto; min-height: 2rem; padding: .2rem .4rem; font-size: .88rem; max-width: 11.5rem; }
+  .theme-swatch { display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); flex: none; }
+  .theme-swatch i { display: block; width: 8px; height: 14px; }
+
+  /* ---- client hero band (Classic: the plain page head it always was, plus fact chips) */
+  .client-hero { position: relative; }
+  .client-hero .hero-text { min-width: 0; }
+  .hero-art, .hero-kicker { display: none; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+  .hero-facts:empty { display: none; }
+  .hero-fact { font-size: .8rem; padding: .1rem .6rem; border-radius: var(--pill); background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+  .hero-fact b { font-weight: 600; }
+
+  /* ---- Navagraha strip */
+  .navagraha { margin: 0 0 1rem; }
+  .ng-head { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .ng-toggle { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .55rem; padding: .15rem .2rem; margin-left: -.2rem;
+               background: none; border: 0; border-radius: var(--radius-sm); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+  .ng-toggle:hover .ng-title { color: var(--accent-text); }
+  .ng-caret { width: 1rem; color: var(--muted); font-family: var(--font); font-style: normal; }
+  .ng-title { font-family: var(--font-heading); font-weight: var(--head-weight); font-style: var(--head-style); }
+  .ng-sub { font-family: var(--font); font-size: .8rem; font-weight: 400; font-style: normal; color: var(--muted); letter-spacing: 0; text-transform: none; }
+  .ng-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .55rem; }
+  .ng-med { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; padding: .5rem .25rem .55rem;
+            background: var(--surface); border: var(--card-border-w) solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .ng-icon svg { width: 52px; height: 52px; display: block; overflow: visible; margin: 0 auto .15rem; }
+  .ng-med .ring { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+  .ng-med .ring2 { fill: none; stroke: none; }
+  .ng-med .face { display: none; }
+  .ng-nm { font-family: var(--font-heading); font-style: var(--head-style); font-weight: 700; font-size: .92rem; line-height: 1.2; }
+  .ng-r { margin-left: .25rem; font-family: var(--font); font-style: normal; font-size: .75rem; font-weight: 700; color: var(--retro); text-decoration: none; border: 1px solid currentColor; border-radius: 3px; padding: 0 .2rem; }
+  .ng-sk { font-size: .72rem; color: var(--muted); line-height: 1.3; }
+  .ng-data { display: flex; flex-direction: column; margin-top: .25rem; font-size: .78rem; line-height: 1.32; max-width: 100%; }
+  .ng-data > span { overflow-wrap: anywhere; }
+  .ng-sign { font-weight: 600; color: var(--text); }
+  .ng-house, .ng-star { color: var(--muted); }
+  .navagraha.is-collapsed { margin-bottom: .6rem; }
+  @media (max-width: 1000px) { .ng-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .ng-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+    .ng-icon svg { width: 36px; height: 36px; }
+    .ng-med { padding: .35rem .2rem .4rem; }
+    .ng-sk { display: none; }
+    .ng-data { font-size: .74rem; }
+    .ng-sub { flex-basis: 100%; }
+  }
+
+  /* ---- Settings: visual theme picker */
+  .theme-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .65rem; margin: .2rem 0 .3rem; }
+  .theme-card { display: flex; flex-direction: column; padding: 0; text-align: left; cursor: pointer; overflow: hidden; font: inherit;
+                background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: var(--radius); }
+  .theme-card:hover { border-color: var(--accent); }
+  .theme-card[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .tc-thumb { position: relative; display: block; height: 64px; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .tc-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tc-classic { background: #fff; }
+  .tc-temple { background: linear-gradient(120deg, #ffd98a, #f8b24a 55%, #f39a3a); }
+  .tc-cosmic { background: linear-gradient(135deg, #3b2a8a, #120c33); }
+  .tc-royal { background: linear-gradient(180deg, #5a0f1c, #7a1b2b 70%, #5a0f1c); }
+  .tc-rose { background: linear-gradient(120deg, #fde3dc, #f6cdd6 55%, #ecc8e0); }
+  .tc-stars { background: linear-gradient(180deg, #8fd0ff, #c7e9ff 70%, #e4f3ff); }
+  .tc-sandal { background: linear-gradient(120deg, #e3efe8, #f1ebdd 60%, #efe3cc); }
+  .tc-body { display: flex; flex-direction: column; gap: .1rem; padding: .45rem .6rem .55rem; }
+  .tc-sw { display: flex; gap: 3px; margin-bottom: .2rem; }
+  .tc-sw i { width: 18px; height: 10px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .2); }
+  .tc-name { font-weight: 700; font-size: .92rem; }
+  .tc-aud { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+  .theme-card[aria-checked="true"] .tc-name::after { content: " \2713"; color: var(--accent-text); }
+
+  @media (max-width: 720px) {
+    .theme-pick-label { display: none; }
+    .theme-pick select { max-width: 9.5rem; }
+  }
+}
+
+/* =====================================================================
+   Themed hero band - shared by the six illustrated themes
+   ===================================================================== */
+@media screen {
+  :root:is([data-theme="temple"], [data-theme="cosmic"], [data-theme="royal"], [data-theme="rose"], [data-theme="stars"], [data-theme="sandal"]) .client-hero {
+    background: var(--hero-bg); color: var(--hero-ink); border-radius: var(--radius-lg); overflow: hidden;
+    border: var(--card-border-w) solid var(--border); box-shadow: var(--shadow);
+    padding: 1.25rem 1.5rem 1.6rem; min-height: 172px; flex-direction: column; align-items: flex-start; gap: .8rem;
+  }
+  :root:is([data-theme="temple"], [data-theme="cosmic"], [data-theme="royal"], [data-theme="rose"], [data-theme="stars"], [data-theme="sandal"]) .client-hero {
+    & .hero-text { position: relative; z-index: 1; max-width: 60%; }
+    & .hero-kicker { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--hero-muted); margin-bottom: .2rem; }
+    & .hero-kicker::before { content: var(--hero-kicker); }
+    & h1 { color: var(--hero-ink); font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.12; }
+    & .muted { color: var(--hero-muted); }
+    & .actions { position: relative; z-index: 1; justify-content: flex-start; max-width: 60%; }
+    & .hero-art { display: block; position: absolute; right: 0; top: 0; bottom: 0; width: 48%; z-index: 0; pointer-events: none; }
+    & .hero-art > div { display: none; position: absolute; inset: 0; }
+    & .hero-art svg { width: 100%; height: 100%; display: block; }
+    & .hero-fact { background: rgba(255, 255, 255, .6); color: #1e2328; border-color: rgba(0, 0, 0, .1); }
+  }
+  :root[data-theme="temple"] .hero-art-temple, :root[data-theme="cosmic"] .hero-art-cosmic, :root[data-theme="royal"] .hero-art-royal,
+  :root[data-theme="rose"] .hero-art-rose, :root[data-theme="stars"] .hero-art-stars, :root[data-theme="sandal"] .hero-art-sandal { display: block !important; }
+
+  @media (max-width: 720px) {
+    :root:is([data-theme="temple"], [data-theme="cosmic"], [data-theme="royal"], [data-theme="rose"], [data-theme="stars"], [data-theme="sandal"]) .client-hero {
+      padding: 0 1rem 1.3rem; flex-direction: column; min-height: 0;
+      & .hero-art { position: relative; order: -1; width: calc(100% + 2rem); height: 96px; margin: 0 -1rem; }
+      & .hero-text, & .actions { max-width: none; }
+    }
+  }
+}
+
+/* =====================================================================
+   Theme tokens
+   ===================================================================== */
+@media screen {
+  /* ---------- 2 Navagraha Temple: saffron, vermilion, gold; kolam dots */
+  :root[data-theme="temple"] {
+    --bg: #fbf3e2; --surface: #fffaf0; --surface-2: #f8e9cb; --text: #3a1d0b; --muted: #6b4526; --border: #e2c08a;
+    --accent: #b5340e; --accent-ink: #fff; --accent-soft: #fbe2cc; --accent-text: #a32d0b;
+    --ok: #2f6b2a; --ok-soft: #e4f0da; --danger: #a3200f; --danger-soft: #fbe0d8; --danger-ink: #fff;
+    --current: #ffe6a6; --current-ink: #5a3000; --warn: #b07a12; --cond: #6b4a00;
+    --chart-bg: #fffaf0; --chart-line: #8a5a2b; --chart-text: #3a1d0b; --chart-sign: #855f33; --chart-cusp: #a32d0b; --chart-lagna: #7a1f5c;
+    --retro: #b3260f; --focus: #b5340e;
+    --radius: 10px; --radius-sm: 8px; --radius-lg: 14px; --tab-radius: var(--pill);
+    --font-heading: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; --head-weight: 700;
+    --shadow: 0 2px 0 #ecd29d, 0 4px 14px rgba(150, 80, 10, .10);
+    --page-bg: radial-gradient(circle at 8px 8px, rgba(200, 144, 26, .16) 1.4px, transparent 2px) 0 0 / 16px 16px, #fbf3e2;
+    --topbar-bg: linear-gradient(#fffaf0, #fff1d6); --topbar-border: 3px double #c8901a; --topbar-active: #fbe2cc;
+    --tab-strip-bg: #f8e9cb; --tab-bg: #fffaf0; --tab-border: #e2c08a; --tab-border-w: 2px; --tab-active-shadow: 0 3px 10px rgba(150, 50, 10, .22);
+    --hero-bg: linear-gradient(120deg, #ffd98a 0%, #f8b24a 55%, #f39a3a 100%); --hero-ink: #3a1206; --hero-muted: #5a2510;
+    --hero-kicker: "Shubham \00B7  Client chart";
+    color-scheme: light;
+  }
+  /* ---------- 3 Cosmic Night: deep indigo sky, gold glow, glass cards */
+  :root[data-theme="cosmic"] {
+    --bg: #0e0b29; --surface: #1b1546; --surface-2: #241d57; --text: #efecff; --muted: #bdb6e2; --border: #4a4188;
+    --accent: #f2c14e; --accent-ink: #1a1240; --accent-soft: #3a3163; --accent-text: #f5cc6a;
+    --ok: #7ee8b0; --ok-soft: #173d3c; --danger: #ff9f9f; --danger-soft: #4a2246; --danger-ink: #1a1240;
+    --current: #3e3368; --current-ink: #ffe08a; --warn: #f2c14e;
+    --chart-bg: #130f39; --chart-line: #a99fe0; --chart-text: #efecff; --chart-sign: #c4bbf0; --chart-cusp: #f5cc6a; --chart-lagna: #ffa6da;
+    --retro: #ff9f9f; --focus: #f5cc6a;
+    --radius: 14px; --radius-sm: 10px; --radius-lg: 18px; --tab-radius: var(--pill);
+    --font-heading: "Segoe UI Light", "Segoe UI", system-ui, sans-serif; --head-weight: 300;
+    --shadow: 0 8px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    --shadow-pop: 0 10px 30px rgba(0, 0, 0, .55); --backdrop: rgba(5, 3, 20, .7);
+    --page-bg: radial-gradient(1.3px 1.3px at 12% 18%, #fff 50%, transparent 60%) 0 0 / 230px 230px,
+               radial-gradient(1px 1px at 63% 44%, #fff 50%, transparent 60%) 0 0 / 230px 230px,
+               radial-gradient(1.6px 1.6px at 85% 80%, #ffe9a8 50%, transparent 60%) 0 0 / 230px 230px,
+               radial-gradient(1px 1px at 33% 72%, #cfd8ff 50%, transparent 60%) 0 0 / 170px 170px,
+               radial-gradient(1px 1px at 78% 12%, #fff 50%, transparent 60%) 0 0 / 170px 170px,
+               radial-gradient(ellipse at 20% 0%, #3b1f7a 0%, transparent 60%),
+               radial-gradient(ellipse at 100% 60%, #4a1f6e 0%, transparent 55%),
+               linear-gradient(180deg, #0e0b29, #1b1250 60%, #120c33);
+    --input-bg: #140f3a;
+    --topbar-bg: rgba(10, 8, 40, .82); --topbar-border: 1px solid rgba(214, 205, 255, .2); --topbar-hover: rgba(255, 255, 255, .08); --topbar-active: rgba(242, 193, 78, .18);
+    --tab-strip-bg: rgba(255, 255, 255, .05); --tab-bg: rgba(255, 255, 255, .07); --tab-border: rgba(214, 205, 255, .32);
+    --tab-active-shadow: 0 0 18px rgba(242, 193, 78, .5);
+    --hero-bg: radial-gradient(ellipse at 85% 30%, rgba(123, 92, 255, .35), transparent 60%), linear-gradient(135deg, #3a2a8c, #1a1350 70%); --hero-ink: #fff; --hero-muted: #d8d2f5;
+    --hero-kicker: "Your sky, decoded";
+    color-scheme: dark;
+  }
+  /* ---------- 4 Royal Heritage: maroon, parchment, gold double rules */
+  :root[data-theme="royal"] {
+    --bg: #efe3c8; --surface: #fbf4e3; --surface-2: #f1e3c3; --text: #2b1410; --muted: #5b392c; --border: #b38f52;
+    --accent: #6e1423; --accent-ink: #f8e9c4; --accent-soft: #efd9cc; --accent-text: #6e1423;
+    --ok: #36602f; --ok-soft: #e1e9d3; --danger: #8e1b1b; --danger-soft: #f3dbd2; --danger-ink: #fff;
+    --current: #f3dfa6; --current-ink: #432400; --warn: #a8802a; --cond: #1f4a6e;
+    --chart-bg: #fdf7e8; --chart-line: #7a5a2a; --chart-text: #2b1410; --chart-sign: #74552a; --chart-cusp: #6e1423; --chart-lagna: #1f4a6e;
+    --retro: #8e1b1b; --focus: #6e1423;
+    --radius: 3px; --radius-sm: 3px; --radius-lg: 4px; --pill: 4px; --tab-radius: 3px;
+    --font: Georgia, Cambria, "Times New Roman", serif;
+    --font-heading: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; --head-weight: 700;
+    --shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--border), 0 6px 14px rgba(70, 30, 10, .12);
+    --page-bg: linear-gradient(90deg, rgba(120, 80, 20, .05) 1px, transparent 1px) 0 0 / 6px 6px, radial-gradient(ellipse at 50% 0%, #f6ecd4, #e8d8b4);
+    --topbar-bg: #5a0f1c; --topbar-ink: #f8e9c4; --topbar-muted: #ecd9ab; --topbar-hover: rgba(255, 255, 255, .1); --topbar-active: rgba(255, 255, 255, .16);
+    --topbar-border: 4px double #c9a24f;
+    --tab-strip-bg: #f1e3c3; --tab-bg: #fbf4e3; --tab-border: #b38f52; --tab-active-shadow: inset 0 0 0 2px #c9a24f;
+    --hero-bg: linear-gradient(180deg, #5a0f1c, #7a1b2b 70%, #5a0f1c); --hero-ink: #f8e9c4; --hero-muted: #ecd9ab;
+    --hero-kicker: "Janma Patrika";
+    color-scheme: light;
+  }
+  /* ---------- 6 Rose Dawn: blush, plum, soft curves */
+  :root[data-theme="rose"] {
+    --bg: #fbf1ef; --surface: #fff; --surface-2: #fbe9e7; --text: #3b1e33; --muted: #6d4760; --border: #efcdca;
+    --accent: #8e3b62; --accent-ink: #fff; --accent-soft: #f7e0e8; --accent-text: #8e3b62;
+    --ok: #2a7052; --ok-soft: #e0f2ea; --danger: #a8323f; --danger-soft: #fbe3e6; --danger-ink: #fff;
+    --current: #fde6c8; --current-ink: #5a3600; --warn: #b5832b;
+    --chart-bg: #fffafa; --chart-line: #a7707f; --chart-text: #3b1e33; --chart-sign: #8f5c6d; --chart-cusp: #8e3b62; --chart-lagna: #4f3a8e;
+    --retro: #a8323f; --focus: #8e3b62;
+    --radius: 18px; --radius-sm: 12px; --radius-lg: 24px; --tab-radius: var(--pill);
+    --font-heading: Georgia, "Palatino Linotype", serif; --head-weight: 400; --head-style: italic;
+    --shadow: 0 6px 20px rgba(142, 59, 98, .10);
+    --page-bg: radial-gradient(circle at 0% 0%, #fde6e0, transparent 45%), radial-gradient(circle at 100% 30%, #f5dbe8, transparent 40%), #fbf1ef;
+    --topbar-active: #f7e0e8;
+    --tab-strip-bg: #fbe9e7; --tab-bg: #fff; --tab-border: #e7b9bf; --tab-border-w: 1.5px; --tab-active-shadow: 0 4px 12px rgba(142, 59, 98, .25);
+    --hero-bg: linear-gradient(120deg, #fde3dc 0%, #f6cdd6 55%, #ecc8e0 100%); --hero-ink: #3b1e33; --hero-muted: #5c3349;
+    --hero-kicker: "Your personal reading";
+    color-scheme: light;
+  }
+  /* ---------- 7 Little Stars: sky blue, sunshine, chunky friendly shapes */
+  :root[data-theme="stars"] {
+    --bg: #e4f3ff; --surface: #fff; --surface-2: #fff6d1; --text: #1d3557; --muted: #3d5573; --border: #a9d6f5;
+    --accent: #c62f3d; --accent-ink: #fff; --accent-soft: #ffe1e3; --accent-text: #b72a37;
+    --ok: #13705a; --ok-soft: #d9f5ec; --danger: #b72a37; --danger-soft: #ffe1e3; --danger-ink: #fff;
+    --current: #fff1b0; --current-ink: #4d3800; --warn: #d99a00; --cond: #1f5fa8;
+    --chart-bg: #fffef8; --chart-line: #5f8fb8; --chart-text: #1d3557; --chart-sign: #4f7194; --chart-cusp: #1f5fa8; --chart-lagna: #b72a37;
+    --retro: #b72a37; --focus: #1f5fa8;
+    --radius: 20px; --radius-sm: 14px; --radius-lg: 28px; --tab-radius: var(--pill);
+    --fs: 15.5px;
+    --font: "Trebuchet MS", Verdana, system-ui, sans-serif;
+    --font-heading: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif; --head-weight: 700;
+    --card-border-w: 3px;
+    --shadow: 0 5px 0 #c9e4f7;
+    --page-bg: radial-gradient(circle at 6% 92%, #fff6d1 0 70px, transparent 71px), radial-gradient(circle at 94% 6%, #d9f7ee 0 90px, transparent 91px), #e4f3ff;
+    --topbar-active: #fff6d1;
+    --tab-strip-bg: #fff; --tab-bg: #fff; --tab-border: #a9d6f5; --tab-border-w: 3px; --tab-active-shadow: 0 4px 0 #8f1f2a;
+    --hero-bg: linear-gradient(180deg, #8fd0ff 0%, #c7e9ff 70%, #e4f3ff 100%); --hero-ink: #13294b; --hero-muted: #24456e;
+    --hero-kicker: "Let's look at the stars!";
+    color-scheme: light;
+  }
+  /* ---------- 9 Sandal & Jade: sandalwood, jade green, mandala */
+  :root[data-theme="sandal"] {
+    --bg: #f3eadc; --surface: #fffaf2; --surface-2: #efe4d2; --text: #263730; --muted: #4f5f57; --border: #d9c8ad;
+    --accent: #1d6b58; --accent-ink: #fff; --accent-soft: #d9ece4; --accent-text: #1a604f;
+    --ok: #27693f; --ok-soft: #dcefe2; --danger: #9e3d2c; --danger-soft: #f6e0d8; --danger-ink: #fff;
+    --current: #f6e6bc; --current-ink: #463300; --warn: #b8973f;
+    --chart-bg: #fffcf5; --chart-line: #7a8a7f; --chart-text: #263730; --chart-sign: #66745d; --chart-cusp: #1a604f; --chart-lagna: #8a3b6a;
+    --retro: #9e3d2c; --focus: #1d6b58;
+    --radius: 16px; --radius-sm: 10px; --radius-lg: 22px; --tab-radius: var(--pill);
+    --font: Candara, "Segoe UI", system-ui, sans-serif;
+    --font-heading: Cambria, Georgia, serif; --head-weight: 600;
+    --shadow: 0 4px 18px rgba(60, 80, 60, .08);
+    --page-bg: radial-gradient(circle at 100% 0%, rgba(29, 107, 88, .08), transparent 40%), radial-gradient(circle at 0% 100%, rgba(184, 151, 63, .10), transparent 40%), #f3eadc;
+    --topbar-bg: #fffaf2; --topbar-active: #d9ece4;
+    --tab-strip-bg: #efe4d2; --tab-bg: #fffaf2; --tab-border: #cdbb9c; --tab-border-w: 1.5px; --tab-active-shadow: 0 3px 10px rgba(29, 107, 88, .25);
+    --hero-bg: linear-gradient(120deg, #e3efe8 0%, #f1ebdd 60%, #efe3cc 100%); --hero-ink: #1f3b33; --hero-muted: #3e5249;
+    --hero-kicker: "Breathe \00B7  Reflect \00B7  Know";
+    color-scheme: light;
+  }
+  /* serif / humanist body fonts default to old-style figures: force lining figures for data */
+  :root:is([data-theme="royal"], [data-theme="sandal"], [data-theme="rose"], [data-theme="temple"]) body { font-feature-settings: "lnum" 1; }
+  :root[data-theme="cosmic"] { background: #120c33; }   /* canvas fallback beyond the fixed sky */
+  /* keep a long page's gradient steady while scrolling */
+  :root:is([data-theme="cosmic"], [data-theme="rose"], [data-theme="sandal"], [data-theme="royal"]) body { background-attachment: fixed; }
+}
+
+/* =====================================================================
+   Theme decoration (motifs, borders, headings)
+   ===================================================================== */
+@media screen {
+  /* ---------- 2 Temple */
+  :root[data-theme="temple"] {
+    & .client-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; z-index: 1;
+      background: radial-gradient(circle, #8c2a0a 2px, transparent 2.6px) 0 50% / 14px 12px repeat-x;
+      border-top: 2px solid #c8901a; }
+    & .card { border-top: 4px solid var(--accent); }
+    & .page-head h1, & :is(h2, h3).section-title, & .my-places h2, & .ng-title { color: #8c2a0a; }
+    & .client-hero h1 { color: var(--hero-ink); }
+    & :is(h2, h3).section-title::before, & .my-places h2::before, & .ng-title::before {
+      content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .5em; background: #c8901a; transform: rotate(45deg); vertical-align: .05em; }
+    & .ng-med .ring { fill: #fff3dc; stroke: #c8901a; stroke-width: 2.5; }
+    & .ng-med .ring2 { stroke: #b5340e; stroke-width: 1.5; stroke-dasharray: 1 4; stroke-linecap: round; }
+    & .footer { border-top: 3px double #c8901a; }
+    & .brand::before { content: "\2726  "; color: #c8901a; }
+  }
+  /* ---------- 3 Cosmic */
+  :root[data-theme="cosmic"] {
+    & .topbar { backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 30; }
+    & .card, & .ng-med, & .table-wrap, & .tech-work { background: rgba(255, 255, 255, .065); backdrop-filter: blur(10px); }
+    & .tabs { backdrop-filter: blur(10px); }
+    & .table thead th { background: rgba(255, 255, 255, .07); }
+    & .ng-med .ring { fill: rgba(225, 220, 255, .22); stroke: rgba(214, 205, 255, .5); stroke-width: 1; }
+    & .ng-med .sym { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .7)) drop-shadow(0 0 7px var(--pc)); }
+    & .hero-fact { background: rgba(255, 255, 255, .13); color: #fff; border-color: rgba(255, 255, 255, .24); }
+    & :is(h2, h3).section-title, & .my-places h2, & .ng-title { text-transform: uppercase; letter-spacing: .12em; font-size: 1rem; }
+    & .page-head h1 { letter-spacing: .02em; }
+    & .brand::before { content: "\2726  "; color: #f2c14e; text-shadow: 0 0 8px rgba(242, 193, 78, .8); }
+    & .btn { background: rgba(255, 255, 255, .07); }
+    & .btn:hover { background: rgba(255, 255, 255, .13); }
+    & .btn-primary { background: var(--accent); }
+    & .btn-danger { background: var(--danger); }
+    & .btn-quiet { background: transparent; }
+    & .seg-btn { background: rgba(255, 255, 255, .05); }
+    & .seg-btn[aria-pressed="true"] { background: var(--accent-soft); }
+    & .dasha-row.current { box-shadow: inset 3px 0 0 var(--accent); }
+    & .theme-pick select { background: rgba(255, 255, 255, .08); }
+  }
+  /* ---------- 4 Royal */
+  :root[data-theme="royal"] {
+    & .client-hero { border: 3px double #c9a24f; }
+    & .client-hero::after { content: ""; position: absolute; left: .6rem; right: .6rem; bottom: .45rem; height: 7px; z-index: 1;
+      border-top: 3px double #c9a24f; border-bottom: 1px solid rgba(201, 162, 79, .6); }
+    & .hero-fact { background: rgba(248, 233, 196, .14); color: #f8e9c4; border-color: rgba(248, 233, 196, .4); }
+    & .page-head h1, & :is(h2, h3).section-title, & .my-places h2, & .ng-title { font-variant: small-caps; letter-spacing: .03em; }
+    & .page-head h1, & :is(h2, h3).section-title, & .my-places h2, & .ng-title, & .card h3 { color: #5a0f1c; }
+    & .client-hero h1 { color: var(--hero-ink); }
+    & :is(h2, h3).section-title::after, & .my-places h2::after, & .ng-title::after { content: " \2766"; color: #a8802a; font-size: .8em; }
+    & .card { margin-bottom: 4px; }
+    & .ng-med .ring { fill: #f6e8c5; stroke: #a8802a; stroke-width: 2; }
+    & .ng-med .ring2 { stroke: #a8802a; stroke-width: 1; }
+    & .ng-med .sym { filter: sepia(.45) saturate(.85); }
+    & .tabs { border: 3px double #b38f52; }
+    & .footer { border-top: 3px double #b38f52; }
+    & .theme-pick select { background: #fbf4e3; color: #2b1410; }
+    & .theme-swatch { border-color: rgba(248, 233, 196, .5); }
+  }
+  /* ---------- 6 Rose */
+  :root[data-theme="rose"] {
+    & .client-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; z-index: 1;
+      background: radial-gradient(circle at 50% 100%, transparent 8px, #d99aa4 8.5px, #d99aa4 9.5px, transparent 10px) 0 0 / 20px 14px repeat-x; }
+    & .page-head h1, & :is(h2, h3).section-title, & .my-places h2, & .ng-title { color: #8e3b62; }
+    & .client-hero h1 { color: var(--hero-ink); }
+    & .ng-med .ring { fill: #fdeef0; stroke: #d9a0a8; stroke-width: 1.5; }
+    & .ng-med .ring2 { stroke: #e7c3c7; stroke-width: 1; }
+    & .tab[aria-selected="true"] { background: linear-gradient(120deg, #a35a6a, #8e3b62); }
+    & .hero-fact { background: rgba(255, 255, 255, .75); color: #3b1e33; }
+    & .brand::before { content: "\2740  "; color: #b76e79; }
+  }
+  /* ---------- 7 Little Stars */
+  :root[data-theme="stars"] {
+    & .topbar { background: #fff; border-bottom: 4px dashed #a9d6f5; }
+    & .brand { color: #b72a37; font-family: var(--font-heading); font-size: 1.15rem; }
+    & .brand::before { content: "\2605  "; color: #f2b705; }
+    & .client-hero { min-height: 200px; }
+    & .page-head h1, & :is(h2, h3).section-title, & .my-places h2 { color: #1d3557; }
+    & :is(h2, h3).section-title::after, & .my-places h2::after, & .ng-title::after { content: " \2605"; color: #e0a800; }
+    & .ng-med .ring { fill: #fff; stroke: var(--pc); stroke-width: 3; }
+    & .ng-med .face { display: inline; }
+    & .ng-nm { font-size: .98rem; }
+    & .btn-primary { box-shadow: 0 4px 0 #8f1f2a; }
+    & .btn-primary:active, & .tab[aria-selected="true"]:active { transform: translateY(2px); }
+    & .table-wrap { border-width: 3px; }
+    & .hero-fact { background: rgba(255, 255, 255, .8); color: #13294b; border: 2px solid #a9d6f5; }
+  }
+  /* ---------- 9 Sandal & Jade */
+  :root[data-theme="sandal"] {
+    & .client-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 12px; z-index: 1; opacity: .6;
+      background: radial-gradient(ellipse 6px 3.5px at 50% 50%, #1d6b58 90%, transparent 100%) 0 0 / 24px 12px repeat-x,
+                  radial-gradient(circle, #b8973f 1.6px, transparent 2px) 12px 0 / 24px 12px repeat-x; }
+    & .page-head h1, & :is(h2, h3).section-title, & .my-places h2, & .ng-title { color: #1d4f42; }
+    & .client-hero h1 { color: var(--hero-ink); }
+    & :is(h2, h3).section-title::before, & .my-places h2::before, & .ng-title::before {
+      content: ""; display: inline-block; width: .95em; height: .55em; margin-right: .45em; background: #1d6b58; border-radius: 0 100% 0 100%; vertical-align: .08em; }
+    & .ng-med .ring { fill: #f1e9da; stroke: #1d6b58; stroke-width: 1.2; stroke-dasharray: 3 3; }
+    & .ng-med .ring2 { stroke: #b8973f; stroke-width: .8; }
+    & .hero-fact { background: rgba(255, 255, 255, .72); }
+    & .brand::before { content: "\273F  "; color: #1d6b58; }
+    & .tab { font-family: "Segoe UI", system-ui, sans-serif; }   /* Candara's bold is too light for button labels */
+  }
+}
+
+/* =====================================================================
+   Print: the theme never reaches paper (tokens above are screen-only); hide the screen-only extras
+   ===================================================================== */
+@media print {
+  .navagraha, .hero-art, .hero-kicker, .hero-facts, .theme-pick { display: none !important; }
+  .client-hero::after, .client-hero::before { content: none !important; }
+}

@@ -1,0 +1,7 @@
+pysweph==2.10.3.6
+timezonefinder>=6
+tzdata          # IANA zone database for zoneinfo on Windows
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx           # FastAPI TestClient (tests only)
+pytest

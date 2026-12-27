@@ -1,0 +1,215 @@
+{
+ "source": "kp_verdict.py (Master Protocol v4.0 skill, scripts/)",
+ "weigh": [
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "planet_houses": "1,7,9",
+    "star_houses": "2,7",
+    "sub_houses": "1,2,9"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12]\nPLANET     houses [1, 7, 9]: fav [7] (+1×1), unfav [1] (−1×1), neutral [9] (0) → +0\nSTAR-LORD  houses [2, 7]: fav [2, 7] (+3×2), unfav [] (−3×0), neutral [] (0) → +6\nSUB-LORD   houses [1, 2, 9]: fav [2] (+1×1), unfav [1] (−1×1), neutral [9] (0) → +0\nNET SCORE: +6\nVERDICT: YES (star-lord level purely favorable — promise confirmed)\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "planet_houses": "2,7",
+    "star_houses": "1,6,12",
+    "sub_houses": "2,11"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12]\nPLANET     houses [2, 7]: fav [2, 7] (+1×2), unfav [] (−1×0), neutral [] (0) → +2\nSTAR-LORD  houses [1, 6, 12]: fav [] (+3×0), unfav [1, 6, 12] (−3×3), neutral [] (0) → -9\nSUB-LORD   houses [2, 11]: fav [2, 11] (+1×2), unfav [] (−1×0), neutral [] (0) → +2\nNET SCORE: -5\nVERDICT: NO (star-lord level purely unfavorable — promise denied)\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,6,10,11",
+    "unfavorable": "1,5,8,12",
+    "planet_houses": "2,6,10",
+    "star_houses": "2,10,11,12",
+    "sub_houses": "6,11"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [2, 6, 10, 11] | Unfavorable: [1, 5, 8, 12]\nPLANET     houses [2, 6, 10]: fav [2, 6, 10] (+1×3), unfav [] (−1×0), neutral [] (0) → +3\nSTAR-LORD  houses [2, 10, 11, 12]: fav [2, 10, 11] (+3×3), unfav [12] (−3×1), neutral [] (0) → +6\nSUB-LORD   houses [6, 11]: fav [6, 11] (+1×2), unfav [] (−1×0), neutral [] (0) → +2\nNET SCORE: +11\nVERDICT: CONDITIONAL leaning YES\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,6,10,11",
+    "unfavorable": "1,5,8,12",
+    "planet_houses": "1,5,8",
+    "star_houses": "1,5,8,10",
+    "sub_houses": "12"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [2, 6, 10, 11] | Unfavorable: [1, 5, 8, 12]\nPLANET     houses [1, 5, 8]: fav [] (+1×0), unfav [1, 5, 8] (−1×3), neutral [] (0) → -3\nSTAR-LORD  houses [1, 5, 8, 10]: fav [10] (+3×1), unfav [1, 5, 8] (−3×3), neutral [] (0) → -6\nSUB-LORD   houses [12]: fav [] (+1×0), unfav [12] (−1×1), neutral [] (0) → -1\nNET SCORE: -10\nVERDICT: CONDITIONAL leaning NO\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "planet_houses": "3,4",
+    "star_houses": "2,6",
+    "sub_houses": "5,9"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12]\nPLANET     houses [3, 4]: fav [] (+1×0), unfav [] (−1×0), neutral [3, 4] (0) → +0\nSTAR-LORD  houses [2, 6]: fav [2] (+3×1), unfav [6] (−3×1), neutral [] (0) → +0\nSUB-LORD   houses [5, 9]: fav [] (+1×0), unfav [] (−1×0), neutral [5, 9] (0) → +0\nNET SCORE: +0\nVERDICT: CONDITIONAL (balanced) — possible with significant qualifications\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "4,11,12",
+    "unfavorable": "3,5,10",
+    "planet_houses": "4,11",
+    "star_houses": "1,2,6",
+    "sub_houses": "3"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [4, 11, 12] | Unfavorable: [3, 5, 10]\nPLANET     houses [4, 11]: fav [4, 11] (+1×2), unfav [] (−1×0), neutral [] (0) → +2\nSTAR-LORD  houses [1, 2, 6]: fav [] (+3×0), unfav [] (−3×0), neutral [1, 2, 6] (0) → +0\nSUB-LORD   houses [3]: fav [] (+1×0), unfav [3] (−1×1), neutral [] (0) → -1\nNET SCORE: +1\nVERDICT: CONDITIONAL (balanced) — possible with significant qualifications\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "3,9,12",
+    "unfavorable": "",
+    "planet_houses": "1,4",
+    "star_houses": "9,12,6",
+    "sub_houses": "2"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [3, 9, 12] | Unfavorable: []\nPLANET     houses [1, 4]: fav [] (+1×0), unfav [] (−1×0), neutral [1, 4] (0) → +0\nSTAR-LORD  houses [9, 12, 6]: fav [9, 12] (+3×2), unfav [] (−3×0), neutral [6] (0) → +6\nSUB-LORD   houses [2]: fav [] (+1×0), unfav [] (−1×0), neutral [2] (0) → +0\nNET SCORE: +6\nVERDICT: YES (star-lord level purely favorable — promise confirmed)\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "1,5,9,11",
+    "unfavorable": "6,8,12",
+    "planet_houses": "1,5,9,11",
+    "star_houses": "1,6",
+    "sub_houses": "2"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [1, 5, 9, 11] | Unfavorable: [6, 8, 12]\nPLANET     houses [1, 5, 9, 11]: fav [1, 5, 9, 11] (+1×4), unfav [] (−1×0), neutral [] (0) → +4\nSTAR-LORD  houses [1, 6]: fav [1] (+3×1), unfav [6] (−3×1), neutral [] (0) → +0\nSUB-LORD   houses [2]: fav [] (+1×0), unfav [] (−1×0), neutral [2] (0) → +0\nNET SCORE: +4\nVERDICT: CONDITIONAL leaning YES\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "1,5,9,11",
+    "unfavorable": "6,8,12",
+    "planet_houses": "6,8,12",
+    "star_houses": "1,6",
+    "sub_houses": "12"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [1, 5, 9, 11] | Unfavorable: [6, 8, 12]\nPLANET     houses [6, 8, 12]: fav [] (+1×0), unfav [6, 8, 12] (−1×3), neutral [] (0) → -3\nSTAR-LORD  houses [1, 6]: fav [1] (+3×1), unfav [6] (−3×1), neutral [] (0) → +0\nSUB-LORD   houses [12]: fav [] (+1×0), unfav [12] (−1×1), neutral [] (0) → -1\nNET SCORE: -4\nVERDICT: CONDITIONAL leaning NO\n=================================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "planet_houses": "2,7,11",
+    "star_houses": "",
+    "sub_houses": "1"
+   },
+   "stdout": "=== MIXED-SIGNIFICATION WEIGHTING (kp_verdict.py, V4.0 9.1B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12]\nPLANET     houses [2, 7, 11]: fav [2, 7, 11] (+1×3), unfav [] (−1×0), neutral [] (0) → +3\nSTAR-LORD  houses []: fav [] (+3×0), unfav [] (−3×0), neutral [] (0) → +0\nSUB-LORD   houses [1]: fav [] (+1×0), unfav [1] (−1×1), neutral [] (0) → -1\nNET SCORE: +2\nVERDICT: CONDITIONAL (balanced) — possible with significant qualifications\n=================================================================\n"
+  }
+ ],
+ "dba": [
+  {
+   "input": {
+    "favorable": "2,6,10,11",
+    "unfavorable": "1,5,8,12",
+    "d": "Ju:2,5,11",
+    "b": "Ve:6,10",
+    "a": "Ra:1,8"
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 6, 10, 11] | Unfavorable: [1, 5, 8, 12]\nD = Ju       houses [2, 5, 11]: fav [2, 11], unfav [5], neutral [] -> FAVORABLE\nB = Ve       houses [6, 10]: fav [6, 10], unfav [], neutral [] -> FAVORABLE\nA = Ra       houses [1, 8]: fav [], unfav [1, 8], neutral [] -> UNFAVORABLE-DOMINANT\nCombined favorable coverage: [2, 6, 10, 11]\nMissing favorable: none\nUnfavorable activated: [1, 5, 8]\nVERDICT: BLOCKED\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "d": "Ve:2,7,11",
+    "b": "Me:2,11",
+    "a": "Ju:7,11",
+    "primary_house": 7
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12] | Primary cusp house: 7\nD = Ve       houses [2, 7, 11]: fav [2, 7, 11], unfav [], neutral [] -> FAVORABLE\nB = Me       houses [2, 11]: fav [2, 11], unfav [], neutral [] -> FAVORABLE\nA = Ju       houses [7, 11]: fav [7, 11], unfav [], neutral [] -> FAVORABLE\nCombined favorable coverage: [2, 7, 11]\nMissing favorable: none\nUnfavorable activated: none\nVERDICT: STRONG\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "d": "Ve:2,11",
+    "b": "Me:2,11",
+    "a": "Ju:11,3",
+    "primary_house": 7
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12] | Primary cusp house: 7\nD = Ve       houses [2, 11]: fav [2, 11], unfav [], neutral [] -> FAVORABLE\nB = Me       houses [2, 11]: fav [2, 11], unfav [], neutral [] -> FAVORABLE\nA = Ju       houses [11, 3]: fav [11], unfav [], neutral [3] -> FAVORABLE\nCombined favorable coverage: [2, 11]\nMissing favorable: [7]\nUnfavorable activated: none\nVERDICT: MODERATE\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,6,10,11",
+    "unfavorable": "1,5,8,12",
+    "d": "Su:2,10",
+    "b": "Mo:6,11",
+    "a": "Sa:10,11"
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 6, 10, 11] | Unfavorable: [1, 5, 8, 12]\nD = Su       houses [2, 10]: fav [2, 10], unfav [], neutral [] -> FAVORABLE\nB = Mo       houses [6, 11]: fav [6, 11], unfav [], neutral [] -> FAVORABLE\nA = Sa       houses [10, 11]: fav [10, 11], unfav [], neutral [] -> FAVORABLE\nCombined favorable coverage: [2, 6, 10, 11]\nMissing favorable: none\nUnfavorable activated: none\nVERDICT: STRONG (primary-house check skipped: --primary-house not given)\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,6,10,11",
+    "unfavorable": "1,5,8,12",
+    "d": "Ma:1,5,8",
+    "b": "Ke:3,4",
+    "a": "Me:2,12",
+    "primary_house": 10
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 6, 10, 11] | Unfavorable: [1, 5, 8, 12] | Primary cusp house: 10\nD = Ma       houses [1, 5, 8]: fav [], unfav [1, 5, 8], neutral [] -> UNFAVORABLE-DOMINANT\nB = Ke       houses [3, 4]: fav [], unfav [], neutral [3, 4] -> NEUTRAL\nA = Me       houses [2, 12]: fav [2], unfav [12], neutral [] -> PARTIAL\nCombined favorable coverage: [2]\nMissing favorable: [6, 10, 11]\nUnfavorable activated: [1, 5, 8, 12]\nVERDICT: WEAK\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,7,11",
+    "unfavorable": "1,6,10,12",
+    "d": "Ve:2,7",
+    "b": "Ju:11",
+    "a": "Sa:3,4,9",
+    "primary_house": 7
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 7, 11] | Unfavorable: [1, 6, 10, 12] | Primary cusp house: 7\nD = Ve       houses [2, 7]: fav [2, 7], unfav [], neutral [] -> FAVORABLE\nB = Ju       houses [11]: fav [11], unfav [], neutral [] -> FAVORABLE\nA = Sa       houses [3, 4, 9]: fav [], unfav [], neutral [3, 4, 9] -> NEUTRAL\nCombined favorable coverage: [2, 7, 11]\nMissing favorable: none\nUnfavorable activated: none\nVERDICT: BLOCKED\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "4,11,12",
+    "unfavorable": "3,5,10",
+    "d": "Mo:4,11",
+    "b": "Sa:3,5",
+    "a": "Ve:4,10",
+    "primary_house": 4
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [4, 11, 12] | Unfavorable: [3, 5, 10] | Primary cusp house: 4\nD = Mo       houses [4, 11]: fav [4, 11], unfav [], neutral [] -> FAVORABLE\nB = Sa       houses [3, 5]: fav [], unfav [3, 5], neutral [] -> UNFAVORABLE-DOMINANT\nA = Ve       houses [4, 10]: fav [4], unfav [10], neutral [] -> PARTIAL\nCombined favorable coverage: [4, 11]\nMissing favorable: [12]\nUnfavorable activated: [3, 5, 10]\nVERDICT: MODERATE\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "1,2,3,6,10,11",
+    "unfavorable": "7,8,12",
+    "d": "Ra:1,4",
+    "b": "Ju:2,9",
+    "a": "Su:6,7,12",
+    "primary_house": 6
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [1, 2, 3, 6, 10, 11] | Unfavorable: [7, 8, 12] | Primary cusp house: 6\nD = Ra       houses [1, 4]: fav [1], unfav [], neutral [4] -> FAVORABLE\nB = Ju       houses [2, 9]: fav [2], unfav [], neutral [9] -> FAVORABLE\nA = Su       houses [6, 7, 12]: fav [6], unfav [7, 12], neutral [] -> UNFAVORABLE-DOMINANT\nCombined favorable coverage: [1, 2, 6]\nMissing favorable: [3, 10, 11]\nUnfavorable activated: [7, 12]\nVERDICT: BLOCKED\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "2,5,11",
+    "unfavorable": "4,8,10,12",
+    "d": "Sa:4,8,10",
+    "b": "Ma:8,12",
+    "a": "Ju:2,5,11",
+    "primary_house": 5
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [2, 5, 11] | Unfavorable: [4, 8, 10, 12] | Primary cusp house: 5\nD = Sa       houses [4, 8, 10]: fav [], unfav [4, 8, 10], neutral [] -> UNFAVORABLE-DOMINANT\nB = Ma       houses [8, 12]: fav [], unfav [8, 12], neutral [] -> UNFAVORABLE-DOMINANT\nA = Ju       houses [2, 5, 11]: fav [2, 5, 11], unfav [], neutral [] -> FAVORABLE\nCombined favorable coverage: [2, 5, 11]\nMissing favorable: none\nUnfavorable activated: [4, 8, 10, 12]\nVERDICT: WEAK\n=============================================================\n"
+  },
+  {
+   "input": {
+    "favorable": "3,9,12",
+    "unfavorable": "",
+    "d": "Me:3,1",
+    "b": "Ve:5",
+    "a": "Ke:12,9,3",
+    "primary_house": 12
+   },
+   "stdout": "=== D-B-A ALIGNMENT CHECKLIST (kp_verdict.py, V4.0 9.4B) ===\nFavorable: [3, 9, 12] | Unfavorable: [] | Primary cusp house: 12\nD = Me       houses [3, 1]: fav [3], unfav [], neutral [1] -> FAVORABLE\nB = Ve       houses [5]: fav [], unfav [], neutral [5] -> NEUTRAL\nA = Ke       houses [12, 9, 3]: fav [12, 9, 3], unfav [], neutral [] -> FAVORABLE\nCombined favorable coverage: [3, 9, 12]\nMissing favorable: none\nUnfavorable activated: none\nVERDICT: MODERATE\n=============================================================\n"
+  }
+ ]
+}

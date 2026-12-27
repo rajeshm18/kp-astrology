@@ -1,0 +1,13 @@
+# personal data - never commit
+/data/*
+!/data/geonames/
+/reference/
+*.sqlite
+!/sample/clients.sqlite
+# local environment
+.venv/
+.claude/
+.pytest_cache/
+__pycache__/
+*.tmp
+.env

@@ -1,0 +1,87 @@
+/* Batch 3: Matching tab (marriage matching of two charts) and Birth time tab (birth-time helper).
+   Only the existing theme tokens are used (app.css / themes.css), so all seven themes style these screens;
+   print and the PDF report stay plain white (report.html is data-theme="light"). */
+
+/* ---------- Matching */
+.b3-matching > * + *, .b3-match > * + *, .b3-bt > * + * { margin-top: .9rem; }
+.b3-matching .section-title:first-child, .b3-bt .section-title:first-child { margin-top: 0; }
+.b3-band .fr-tech { overflow-wrap: anywhere; }
+.b3-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.b3-person h4 { margin: 0 0 .4rem; }
+.b3-person dd { overflow-wrap: anywhere; }
+.b3-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.b3-link {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; padding: .5rem .7rem;
+  border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); min-width: 0;
+}
+.b3-link-t { font-weight: 700; }
+.b3-link-h { color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.b3-node { flex-basis: 100%; overflow-wrap: anywhere; }
+.b3-link.b3-ok { border-left-color: var(--ok); }
+.b3-link.b3-ok .b3-pill { border-color: var(--ok); background: var(--ok-soft); color: var(--text); }
+.b3-link.b3-bad { border-left-color: var(--danger); }
+.b3-link.b3-bad .b3-pill { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+.b3-link.b3-mid { border-left-color: var(--warn); }
+.b3-link.b3-none { border-left-style: dashed; }
+
+/* two-row timeline (inline SVG) */
+.b3-tl-fig { margin: 0; max-width: 100%; overflow-x: auto; }
+@media screen and (max-width: 560px) { .b3-tl { min-width: 560px; } }
+.b3-tl { display: block; width: 100%; height: auto; }
+.b3-tl-name { font-size: 13px; font-weight: 700; fill: var(--text); }
+.b3-tl-year { font-size: 11px; fill: var(--muted); }
+.b3-tl-tick { stroke: var(--border); stroke-width: 1; }
+.b3-tl-track { fill: var(--surface-2); stroke: var(--border); }
+.b3-tl-off { stroke-dasharray: 4 3; }
+.b3-tl-pri { fill: var(--accent); }
+.b3-tl-sec { fill: var(--accent-soft); stroke: var(--accent); }
+.b3-tl-ov { fill: var(--ok); }
+
+/* ---------- Birth time */
+.b3-evlist { display: grid; gap: .45rem; margin-bottom: .4rem; }
+.b3-evrow { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; }
+.b3-evrow select { flex: 1 1 16rem; min-width: 0; max-width: 100%; }
+.b3-evrow input { flex: 0 1 10rem; min-width: 0; }
+.b3-intro { line-height: 1.5; }
+.b3-rp h4 { margin: 0 0 .3rem; }
+.b3-segs td, .b3-segs th { vertical-align: top; }
+.b3-segs .b3-rec td, .b3-segs .b3-rec th { background: var(--current); color: var(--current-ink); }
+.b3-rectag { display: block; width: max-content; margin-top: .2rem; font-size: .72rem; }
+.b3-lords { white-space: nowrap; }
+.b3-cs, .b3-evdetail { display: block; overflow-wrap: anywhere; }
+.b3-varies { color: var(--current-ink); font-weight: 600; }
+.b3-acts { white-space: nowrap; }
+.b3-acts .btn + .btn { margin-left: .3rem; }
+.b3-compare .table-wrap { margin: .3rem 0; }
+.b3-compare tr.b3-chg th, .b3-compare tr.b3-chg td { background: var(--accent-soft); }
+
+/* phones: each stretch becomes a small labelled card instead of a squeezed table row */
+@media screen and (max-width: 700px) {
+  .b3-segs thead { display: none; }
+  .b3-segs, .b3-segs tbody, .b3-segs tr, .b3-segs td { display: block; width: 100%; }
+  .b3-segs tr { border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 0 0 .6rem; padding: .35rem .5rem; }
+  .b3-segs td { border: 0; padding: .15rem 0; }
+  .b3-segs td[data-label]::before {
+    content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .b3-segs td:first-child::before, .b3-segs td.b3-acts::before { display: none; }
+  .b3-lords { white-space: normal; }
+}
+@media screen and (max-width: 860px) {
+  .b3-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .b3-acts { white-space: normal; }
+  .b3-acts .btn { display: block; width: 100%; margin: 0 0 .3rem; }
+  .b3-acts .btn + .btn { margin-left: 0; }
+}
+
+/* ---------- tab rows: Chart (8 tabs) and Guidance (12 tabs) each on one line at 1366 px in every theme */
+.tabs.b2-grouped { gap: .22rem; }
+.tabs.b2-grouped .tab { padding: .42rem .5rem; }
+.tabs.b2-grouped .tab .tab-new { margin-left: .25rem; }
+
+@media print {
+  .b3-acts, .b3-evrow { display: none !important; }
+  .b3-link { border-left-width: 3px; }
+}

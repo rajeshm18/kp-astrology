@@ -1,0 +1,125 @@
+/* Client engagement: "Ask next" chips, Discover and What we offer tabs.
+   Uses only the theme tokens (--bg, --surface, --surface-2, --text, --muted, --border, --accent, --accent-ink,
+   --accent-soft, --ok, --ok-soft, --danger, --danger-soft, --radius, --shadow, --font, --font-heading),
+   so every theme applies automatically. No hard-coded colours. */
+
+/* ---------------------------------------------------------------- tab badge */
+.tab-new {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger);
+  font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.5;
+  vertical-align: 1px;
+}
+
+/* ---------------------------------------------------------------- shared */
+.eg-ic { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft);
+         display: grid; place-items: center; }
+.eg-ic svg, .eg-tile-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.8;
+                              stroke-linecap: round; stroke-linejoin: round; }
+.eg-h { margin: 0 0 10px; font-family: var(--font-heading, var(--font)); font-size: 1.05rem; color: var(--text); }
+
+/* ---------------------------------------------------------------- Ask next */
+.eg-asknext { margin-top: 14px; }
+.eg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.eg-chip {
+  display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; min-width: 0;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 12px; font: inherit; font-family: var(--font); font-weight: 600; font-size: .93rem; line-height: 1.3;
+  box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease;
+}
+.eg-chip > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.eg-chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+.eg-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eg-chip-sm { font-weight: 500; font-size: .9rem; padding: 8px 10px; box-shadow: none; }
+.eg-chip-sm .eg-ic { flex-basis: 26px; width: 26px; height: 26px; }
+.eg-own { display: flex; gap: 8px; margin-top: 12px; }
+.eg-own input { flex: 1; min-width: 0; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+                border-radius: 999px; padding: 9px 14px; font: inherit; }
+@media (prefers-reduced-motion: reduce) { .eg-chip { transition: none; } .eg-chip:hover { transform: none; } }
+
+/* ---------------------------------------------------------------- pages */
+.eg-page { max-width: 980px; }
+.eg-head { margin-bottom: 14px; }
+.eg-title { margin: 0 0 4px; font-family: var(--font-heading, var(--font)); font-size: 1.35rem; color: var(--text); }
+.eg-title:focus { outline: none; }
+.eg-intro, .eg-lead { margin: 0; color: var(--muted); line-height: 1.55; }
+.eg-lead { color: var(--text); font-size: 1.02rem; }
+.eg-kicker { margin: 0 0 4px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+.eg-more, .eg-back { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.eg-more:hover, .eg-back:hover { text-decoration: underline; }
+.eg-back { display: inline-block; margin-bottom: 12px; }
+
+/* accordion: one answer open at a time */
+.eg-acc { display: flex; flex-direction: column; gap: 8px; }
+.eg-acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+               box-shadow: var(--shadow); overflow: hidden; }
+.eg-acc-h { margin: 0; font-size: inherit; }
+.eg-acc-q {
+  display: flex; width: 100%; align-items: center; gap: 12px; padding: 13px 16px; margin: 0; cursor: pointer;
+  background: transparent; border: 0; color: var(--text); text-align: left; font: inherit;
+  font-family: var(--font-heading, var(--font)); font-weight: 700; font-size: 1.02rem;
+}
+.eg-acc-q:hover { background: var(--surface-2); }
+.eg-acc-q:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.eg-acc-t { flex: 1; min-width: 0; }
+.eg-acc-n { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem;
+            background: var(--surface-2); color: var(--muted); font-family: var(--font); }
+.eg-acc-q[aria-expanded="true"] .eg-acc-n { background: var(--accent); color: var(--accent-ink); }
+.eg-pm { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+         background: var(--accent-soft); color: var(--accent); font-family: var(--font); transition: transform .2s; }
+.eg-acc-q[aria-expanded="true"] .eg-pm { transform: rotate(45deg); }
+.eg-acc-a { padding: 0 16px 14px 54px; line-height: 1.6; color: var(--text); }
+.eg-acc-a[hidden] { display: none; }
+.eg-acc-a p { margin: 0; }
+
+/* detail sub-view */
+.eg-detail { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+             box-shadow: var(--shadow); padding: 18px 20px; }
+.eg-detail-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center;
+                  margin-bottom: 8px; }
+.eg-ill { margin: 0; width: 240px; max-width: 100%; }
+.eg-ill svg { display: block; width: 100%; height: auto; }
+.eg-ill .f1 { fill: var(--accent-soft); }
+.eg-ill .f2 { fill: var(--surface-2); }
+.eg-ill .ac { fill: var(--accent); }
+.eg-ill .ln { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.eg-ill .f2.ln { fill: var(--surface-2); }
+.eg-ill .thin { stroke-width: .8; }
+.eg-ill .inv-ln { stroke: var(--accent-ink); stroke-width: 2.4; }
+.eg-ill .tx { fill: var(--text); font-family: var(--font); font-size: 9.5px; }
+.eg-ill .tx.inv { fill: var(--accent-ink); }
+.eg-ill .tx.big { font-size: 28px; font-weight: 700; fill: var(--accent); }
+.eg-secs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; }
+.eg-sec h4 { margin: 12px 0 4px; font-family: var(--font-heading, var(--font)); color: var(--text); font-size: 1rem; }
+.eg-sec p, .eg-sec li { line-height: 1.55; color: var(--text); }
+.eg-sec p { margin: 0; }
+.eg-sec ul, .eg-sec ol { margin: 0; padding-left: 1.2em; }
+.eg-try-row { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display: flex;
+              flex-direction: column; gap: 12px; align-items: flex-start; }
+.eg-ready { width: 100%; }
+.eg-ready-h { margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
+.eg-ready-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+
+/* What we offer tiles */
+.eg-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.eg-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+           box-shadow: var(--shadow); padding: 16px; display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.eg-tile > div { min-width: 0; }
+.eg-tile h3 { margin: 0 0 3px; font-family: var(--font-heading, var(--font)); font-size: 1.02rem; color: var(--text); }
+.eg-tile p { margin: 0 0 6px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.eg-tile-ic { flex: 0 0 52px; width: 52px; height: 52px; border-radius: var(--radius); background: var(--accent-soft);
+              display: grid; place-items: center; }
+.eg-tile-ic svg { width: 30px; height: 30px; stroke-width: 1.6; }
+.eg-tile-ic.eg-big { width: 72px; height: 72px; flex-basis: 72px; }
+.eg-tile-ic.eg-big svg { width: 42px; height: 42px; }
+
+@media (max-width: 1000px) { .eg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .eg-tiles, .eg-secs, .eg-chips { grid-template-columns: minmax(0, 1fr); }
+  .eg-detail { padding: 14px; }
+  .eg-detail-head { grid-template-columns: minmax(0, 1fr); }
+  .eg-ill { width: 100%; max-width: 320px; }
+  .eg-acc-a { padding-left: 16px; }
+  .eg-more, .eg-back { white-space: normal; }
+}
+@media print { .eg-asknext, .tab-new { display: none !important; } }

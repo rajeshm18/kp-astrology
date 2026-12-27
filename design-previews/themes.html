@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP Jyotish – Theme previews</title>
+<style>
+/* =====================================================================
+   Preview chrome (the switcher) – neutral, not themed
+   ===================================================================== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9d7d2;color:#1e2328;font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}
+.pv-bar{position:sticky;top:0;z-index:50;background:#1c1f24;color:#f2f2f2;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.pv-row{display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:1400px;margin:0 auto}
+.pv-title{font-weight:600;font-size:14px;white-space:nowrap;color:#fff}
+.pv-themes{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px;scrollbar-width:thin}
+.pv-btn{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#2b2f36;color:#eceff3;border:1px solid #3b414a;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:13px;white-space:nowrap}
+.pv-btn:hover{background:#363b43}
+.pv-btn[aria-pressed="true"]{background:#f2f2f2;color:#111;border-color:#fff}
+.pv-num{font-weight:700;opacity:.8}
+.pv-sw{display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.pv-btn[aria-pressed="true"] .pv-sw{border-color:rgba(0,0,0,.3)}
+.pv-sw i{display:block;width:9px;height:14px}
+.pv-nav{flex:0 0 auto;background:#2b2f36;color:#fff;border:1px solid #4a515b;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+.pv-nav:hover{background:#3a4049}
+.pv-nav.ov[aria-pressed="true"]{background:#f2c14e;color:#1c1f24;border-color:#f2c14e}
+.pv-desc{max-width:1400px;margin:0 auto;padding:0 12px 8px;font-size:13px;color:#c9ced6}
+.pv-desc b{color:#fff}
+.pv-desc .cur{display:inline-block;background:#f2c14e;color:#1c1f24;border-radius:4px;padding:0 6px;font-size:11px;font-weight:700;margin-left:4px}
+.pv-hint{color:#8d96a3;font-size:12px}
+
+/* Overview grid */
+.overview{max-width:1400px;margin:14px auto 0;padding:0 12px}
+.overview[hidden]{display:none}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ov-card{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--page-bg);color:var(--text);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ov-card:focus-visible{outline:3px solid #2b6cd4;outline-offset:2px}
+.ov-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ov-hero{height:86px;background:var(--hero-bg);position:relative;overflow:hidden}
+.ov-hero svg{position:absolute;inset:0;width:100%;height:100%}
+.ov-body{padding:10px 12px 12px;background:var(--surface)}
+.ov-name{font-family:var(--font-head);font-weight:var(--head-weight);font-style:var(--head-style);font-size:17px;color:var(--text);margin:0 0 2px}
+.ov-aud{font-size:12.5px;color:var(--muted);margin:0}
+.ov-sw{display:flex;gap:4px;margin:8px 0 6px}
+.ov-sw i{width:22px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.18)}
+
+/* Frame around mock */
+.stage{max-width:1400px;margin:14px auto 30px;padding:0 12px}
+
+/* =====================================================================
+   THEME TOKENS
+   ===================================================================== */
+[data-theme]{
+  --font-head:"Segoe UI",system-ui,Arial,sans-serif;
+  --font-body:"Segoe UI",system-ui,Arial,sans-serif;
+  --font-deva:"Nirmala UI","Mangal","Segoe UI",sans-serif;
+  --font-mono:Consolas,"Cascadia Mono",monospace;
+  --head-weight:600;--head-style:normal;--head-case:none;--head-track:0;
+  --fs:15px;--radius:8px;--radius-lg:10px;--pill:999px;
+  --shadow:0 1px 2px rgba(20,20,20,.06),0 1px 1px rgba(20,20,20,.04);
+  --card-border:1px solid var(--border);
+  --hero-bg:var(--surface);--hero-ink:var(--text);--hero-muted:var(--muted);
+  --page-bg:var(--bg);
+  --accent-text:var(--accent);
+  --tab-bg:var(--surface);--tab-ink:var(--text);--tab-border:2px solid var(--border);
+  --chip-bg:var(--surface);
+  --ok-soft:#e4f1e8;
+  --chart-bg:var(--surface);--chart-line:var(--muted);
+}
+/* 1 Classic Slate */
+[data-theme="1"]{--bg:#f6f5f2;--surface:#fff;--surface-2:#f0eee9;--text:#1e2328;--muted:#5d6670;--border:#dcd9d2;--accent:#34588a;--accent-ink:#fff;--accent-soft:#e6edf6;--ok:#2f6b45;--danger:#a33a2b;
+  --hero-bg:#fff;--chart-bg:#fffdf8;--sw1:#f6f5f2;--sw2:#34588a;--sw3:#1e2328}
+/* 2 Navagraha Temple */
+[data-theme="2"]{--bg:#fbf3e2;--surface:#fffaf0;--surface-2:#f8e9cb;--text:#3a1d0b;--muted:#6b4526;--border:#e2c08a;--accent:#b5340e;--accent-ink:#fff;--accent-soft:#fbe2cc;--ok:#2f6b2a;--danger:#a3200f;--gold:#c8901a;
+  --font-head:"Palatino Linotype","Book Antiqua",Georgia,serif;--head-weight:700;--radius:10px;--radius-lg:14px;
+  --hero-bg:linear-gradient(120deg,#ffd98a 0%,#f8b24a 55%,#f39a3a 100%);--hero-ink:#3a1206;--hero-muted:#5a2510;
+  --shadow:0 2px 0 #ecd29d,0 4px 14px rgba(150,80,10,.10);--tab-border:2px solid #e2c08a;
+  --page-bg:radial-gradient(circle at 8px 8px,rgba(200,144,26,.18) 1.4px,transparent 2px) 0 0/16px 16px,#fbf3e2;
+  --sw1:#f8b24a;--sw2:#b5340e;--sw3:#c8901a}
+/* 3 Cosmic Night */
+[data-theme="3"]{--bg:#0e0b29;--surface:rgba(255,255,255,.075);--surface-2:rgba(255,255,255,.05);--text:#efecff;--muted:#bbb4e0;--border:rgba(214,205,255,.22);--accent:#f2c14e;--accent-ink:#1a1240;--accent-soft:rgba(242,193,78,.16);--ok:#7ee8b0;--danger:#ff9a9a;
+  --font-head:"Segoe UI Light","Segoe UI",sans-serif;--head-weight:300;--head-track:.04em;--radius:14px;--radius-lg:18px;
+  --hero-bg:linear-gradient(135deg,rgba(76,46,160,.55),rgba(20,14,60,.4));--hero-ink:#fff;--hero-muted:#cfc8f2;
+  --shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  --page-bg:radial-gradient(1.3px 1.3px at 12% 18%,#fff 50%,transparent 60%) 0 0/230px 230px,radial-gradient(1px 1px at 63% 44%,#fff 50%,transparent 60%) 0 0/230px 230px,radial-gradient(1.6px 1.6px at 85% 80%,#ffe9a8 50%,transparent 60%) 0 0/230px 230px,radial-gradient(1px 1px at 33% 72%,#cfd8ff 50%,transparent 60%) 0 0/170px 170px,radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 60%) 0 0/170px 170px,radial-gradient(ellipse at 20% 0%,#3b1f7a 0%,transparent 60%),radial-gradient(ellipse at 100% 60%,#4a1f6e 0%,transparent 55%),linear-gradient(180deg,#0e0b29,#1b1250 60%,#120c33);
+  --tab-bg:rgba(255,255,255,.06);--tab-border:1px solid rgba(214,205,255,.3);--chip-bg:rgba(255,255,255,.06);--ok-soft:rgba(126,232,176,.12);
+  --chart-bg:rgba(10,8,40,.6);--chart-line:#a99fe0;--sw1:#1b1250;--sw2:#7b5cff;--sw3:#f2c14e}
+/* 4 Royal Heritage */
+[data-theme="4"]{--bg:#efe3c8;--surface:#fbf4e3;--surface-2:#f1e3c3;--text:#2b1410;--muted:#5b392c;--border:#b38f52;--accent:#6e1423;--accent-ink:#f8e9c4;--accent-soft:#efd9cc;--ok:#36602f;--danger:#8e1b1b;--gold:#a8802a;
+  --font-head:"Palatino Linotype","Book Antiqua",Georgia,serif;--font-body:Georgia,Cambria,serif;--head-weight:700;--head-track:.03em;--radius:3px;--radius-lg:4px;--pill:4px;
+  --hero-bg:linear-gradient(180deg,#5a0f1c,#7a1b2b 70%,#5a0f1c);--hero-ink:#f8e9c4;--hero-muted:#e6cf9e;
+  --shadow:0 0 0 3px var(--surface),0 0 0 4px var(--border),0 6px 14px rgba(70,30,10,.12);
+  --page-bg:linear-gradient(90deg,rgba(120,80,20,.06) 1px,transparent 1px) 0 0/6px 6px,radial-gradient(ellipse at 50% 0%,#f6ecd4,#e8d8b4);
+  --tab-border:1px solid #b38f52;--sw1:#efe3c8;--sw2:#6e1423;--sw3:#a8802a}
+/* 5 Minimal Ink */
+[data-theme="5"]{--bg:#faf9f6;--surface:#fff;--surface-2:#f3f2ee;--text:#111;--muted:#555;--border:#d4d2cc;--accent:#c4102b;--accent-ink:#fff;--accent-soft:#fbe9ec;--ok:#1d5e38;--danger:#c4102b;
+  --font-head:Georgia,Cambria,"Times New Roman",serif;--head-weight:400;--radius:0;--radius-lg:0;--pill:0;
+  --shadow:none;--card-border:0;--hero-bg:#faf9f6;--hero-ink:#111;--hero-muted:#555;
+  --tab-bg:transparent;--tab-border:1px solid #111;--chart-bg:#fff;--chart-line:#111;--sw1:#faf9f6;--sw2:#111;--sw3:#c4102b}
+/* 6 Rose Dawn */
+[data-theme="6"]{--bg:#fbf1ef;--surface:#fff;--surface-2:#fbe9e7;--text:#3b1e33;--muted:#6d4760;--border:#efcdca;--accent:#8e3b62;--accent-ink:#fff;--accent-soft:#f7e0e8;--ok:#2f7a5a;--danger:#b03a48;--rose:#b76e79;
+  --font-head:Georgia,"Palatino Linotype",serif;--head-weight:400;--head-style:italic;--radius:18px;--radius-lg:24px;
+  --hero-bg:linear-gradient(120deg,#fde3dc 0%,#f6cdd6 55%,#ecc8e0 100%);--hero-ink:#3b1e33;--hero-muted:#61384f;
+  --shadow:0 6px 20px rgba(142,59,98,.10);--tab-border:1.5px solid #e7b9bf;
+  --page-bg:radial-gradient(circle at 0% 0%,#fde6e0,transparent 45%),radial-gradient(circle at 100% 30%,#f5dbe8,transparent 40%),#fbf1ef;
+  --sw1:#f6cdd6;--sw2:#b76e79;--sw3:#8e3b62}
+/* 7 Little Stars */
+[data-theme="7"]{--bg:#e4f3ff;--surface:#fff;--surface-2:#fff6d1;--text:#1d3557;--muted:#3d5573;--border:#a9d6f5;--accent:#d63d4a;--accent-ink:#fff;--accent-soft:#ffe1e3;--ok:#16795f;--danger:#c0303c;--sun:#ffd23f;--mint:#6fdcbf;
+  --font-head:"Comic Sans MS","Trebuchet MS",sans-serif;--font-body:"Trebuchet MS",Verdana,sans-serif;--head-weight:700;--fs:16.5px;--radius:22px;--radius-lg:28px;
+  --hero-bg:linear-gradient(180deg,#8fd0ff 0%,#c7e9ff 70%,#e4f3ff 100%);--hero-ink:#13294b;--hero-muted:#24456e;
+  --shadow:0 5px 0 #c9e4f7;--card-border:3px solid #a9d6f5;--tab-border:3px solid #a9d6f5;
+  --page-bg:radial-gradient(circle at 10% 90%,#fff6d1 0 60px,transparent 61px),radial-gradient(circle at 92% 8%,#d9f7ee 0 80px,transparent 81px),#e4f3ff;
+  --sw1:#8fd0ff;--sw2:#ffd23f;--sw3:#d63d4a}
+/* 8 Executive Navy */
+[data-theme="8"]{--bg:#eef1f5;--surface:#fff;--surface-2:#f4f6f9;--text:#0f1c2e;--muted:#4a5a70;--border:#d2d9e2;--accent:#13294b;--accent-ink:#fff;--accent-soft:#e1e7f0;--ok:#22704a;--danger:#b42318;--brass:#a8834a;
+  --head-weight:600;--fs:14px;--radius:4px;--radius-lg:6px;--pill:4px;
+  --hero-bg:linear-gradient(120deg,#0f2342,#1c3a66);--hero-ink:#fff;--hero-muted:#c3cfdf;
+  --shadow:0 1px 2px rgba(15,28,46,.08);
+  --page-bg:linear-gradient(#e2e7ee 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#e2e7ee 1px,transparent 1px) 0 0/24px 24px,#eef1f5;
+  --tab-border:1px solid #c3ccd8;--accent-text:#1d4b8f;--sw1:#13294b;--sw2:#7d8da3;--sw3:#a8834a}
+/* 9 Sandal & Jade */
+[data-theme="9"]{--bg:#f3eadc;--surface:#fffaf2;--surface-2:#efe4d2;--text:#263730;--muted:#52625a;--border:#d9c8ad;--accent:#1d6b58;--accent-ink:#fff;--accent-soft:#d9ece4;--ok:#2a7348;--danger:#9e3d2c;--gold:#b8973f;
+  --font-head:Cambria,Georgia,serif;--font-body:Candara,"Segoe UI",sans-serif;--head-weight:600;--fs:15.5px;--radius:16px;--radius-lg:22px;
+  --hero-bg:linear-gradient(120deg,#e3efe8 0%,#f1ebdd 60%,#efe3cc 100%);--hero-ink:#1f3b33;--hero-muted:#43574e;
+  --shadow:0 4px 18px rgba(60,80,60,.08);--tab-border:1.5px solid #cdbb9c;
+  --page-bg:radial-gradient(circle at 100% 0%,rgba(29,107,88,.08),transparent 40%),radial-gradient(circle at 0% 100%,rgba(184,151,63,.10),transparent 40%),#f3eadc;
+  --sw1:#e9dcc4;--sw2:#1d6b58;--sw3:#b8973f}
+/* 10 Sunrise */
+[data-theme="10"]{--bg:#fff7dc;--surface:#fff;--surface-2:#fff1b8;--text:#111;--muted:#3f3f3f;--border:#111;--accent:#ffc914;--accent-ink:#111;--accent-soft:#fff3c2;--ok:#127238;--danger:#c0262d;
+  --font-head:"Arial Black","Segoe UI Black","Segoe UI",sans-serif;--font-body:"Segoe UI",Verdana,sans-serif;--head-weight:900;--fs:15.5px;--radius:18px;--radius-lg:22px;
+  --hero-bg:repeating-conic-gradient(from -90deg at 82% 115%,#ffd23f 0 7deg,#ffc107 7deg 14deg);--hero-ink:#111;--hero-muted:#2b2b2b;
+  --shadow:4px 4px 0 #111;--card-border:2px solid #111;--tab-border:2px solid #111;--accent-text:#7a4b00;
+  --sw1:#ffc914;--sw2:#fff;--sw3:#111}
+
+/* =====================================================================
+   MOCK APP (uses tokens only)
+   ===================================================================== */
+.mock{background:var(--page-bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.18);transition:background .3s}
+.mock h1,.mock h2,.mock h3,.mock h4{font-family:var(--font-head);font-weight:var(--head-weight);font-style:var(--head-style);letter-spacing:var(--head-track);margin:0}
+.mock a{color:var(--accent-text)}
+.mock :focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text)}
+.brand svg{width:28px;height:28px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:var(--radius);font-weight:500}
+.nav a.on{color:var(--text);background:var(--surface-2)}
+.tb-theme{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.tb-theme select{background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:4px 6px;max-width:170px}
+.tb-theme select option{color:#111;background:#fff}
+
+.body{padding:18px;display:flex;flex-direction:column;gap:18px}
+
+/* hero */
+.hero{position:relative;background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius-lg);border:var(--card-border);box-shadow:var(--shadow);overflow:hidden;min-height:180px;display:flex}
+.hero-text{position:relative;z-index:2;padding:22px 24px;max-width:58%}
+.hero-kicker{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--hero-muted);margin-bottom:4px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.1;color:var(--hero-ink)}
+.hero .bd{margin:8px 0 12px;color:var(--hero-muted);font-size:15px}
+.hero .deva{font-family:var(--font-deva);font-size:14px;color:var(--hero-muted);margin-top:2px}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.fact{background:rgba(255,255,255,.55);color:#1e2328;border-radius:var(--pill);padding:3px 10px;font-size:12.5px;border:1px solid rgba(0,0,0,.08)}
+.fact b{font-weight:600}
+.hero-art{position:absolute;right:0;top:0;bottom:0;width:48%;z-index:1}
+.hero-art svg{width:100%;height:100%;display:block}
+
+/* decorative band under hero */
+.band{display:none;height:16px}
+
+/* section headings */
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.sec-h h2{font-size:20px;text-transform:var(--head-case)}
+.sec-h small{color:var(--muted)}
+
+/* navagraha strip */
+.grahas{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.med{background:var(--surface);border:var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:10px 6px 9px;text-align:center;min-width:0}
+.med svg{width:64px;height:64px;display:block;margin:0 auto 4px;overflow:visible}
+.med .nm{font-weight:600;font-size:14px;font-family:var(--font-head);font-style:var(--head-style)}
+.med .sk{font-size:11.5px;color:var(--muted)}
+.med .gv{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:3px}
+.med .ring{fill:var(--surface-2);stroke:var(--border);stroke-width:1.5}
+.med .ring2{fill:none;stroke:none}
+.med .face{display:none}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--surface);border:var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.tab{position:relative;background:var(--tab-bg);color:var(--tab-ink);border:var(--tab-border);border-radius:var(--pill);padding:7px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font-body)}
+.tab:hover{background:var(--accent-soft)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.tab .new{display:inline-block;margin-left:6px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 6px;vertical-align:2px}
+
+/* ask panel */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.card{background:var(--surface);border:var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:18px}
+.card h3{font-size:18px;margin-bottom:8px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.qbubble{display:flex;gap:10px;align-items:flex-start}
+.qbubble .av{flex:0 0 36px;height:36px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-text);font-weight:700}
+.qbubble .bubble{background:var(--accent-soft);color:var(--text);padding:10px 14px;border-radius:4px var(--radius-lg) var(--radius-lg) var(--radius-lg);font-size:16px;font-weight:600}
+.verdict{margin-top:14px}
+.verdict .tech{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);font-weight:700}
+.verdict .big{font-family:var(--font-head);font-style:var(--head-style);font-weight:var(--head-weight);font-size:clamp(26px,3.6vw,36px);line-height:1.15;color:var(--text);margin-top:2px}
+.verdict .big .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--ok);margin-right:10px;vertical-align:.1em}
+/* timeline */
+.tl{margin-top:26px}
+.tl-track{position:relative;height:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--pill)}
+.tl-win{position:absolute;top:-4px;bottom:-4px;left:79.2%;width:7.8%;min-width:12px;background:var(--ok);border-radius:var(--pill);box-shadow:0 0 0 3px var(--ok-soft)}
+.tl-now{position:absolute;top:-6px;bottom:-6px;left:17.4%;width:2px;background:var(--text);opacity:.55}
+.tl-now span{position:absolute;top:-17px;left:-12px;font-size:11px;color:var(--muted);white-space:nowrap}
+.tl-years{position:relative;height:18px;margin-top:4px;font-size:12px;color:var(--muted)}
+.tl-years span{position:absolute;transform:translateX(-50%)}
+.tl-years span:first-child{transform:none}
+.tl-years span:last-child{transform:translateX(-100%)}
+.tl-label{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:13.5px;margin-top:6px;color:var(--text);text-align:right}
+.tl-label i{flex:0 0 12px;height:12px;border-radius:50%;background:var(--ok)}
+.tl-label b{color:var(--ok)}
+
+.prose p{margin:0;line-height:1.65}
+details.tech{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}
+details.tech summary{cursor:pointer;color:var(--accent-text);font-weight:600;list-style:none}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech[open] summary .car{display:inline-block;transform:rotate(90deg)}
+details.tech pre{font-family:var(--font-mono);font-size:12.5px;background:var(--surface-2);padding:10px;border-radius:var(--radius);white-space:pre-wrap;margin:8px 0 0;color:var(--text)}
+
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;background:var(--chip-bg);color:var(--text);border:var(--tab-border);border-radius:var(--radius-lg);padding:10px 12px;font-weight:600;font-size:14px;font-family:var(--font-body);transition:transform .12s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent-text)}
+.chip .ic{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+.chip .ic svg{width:18px;height:18px;stroke:var(--accent-text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;min-width:0;background:var(--surface);color:var(--text);border:var(--tab-border);border-radius:var(--pill);padding:9px 14px}
+.own input::placeholder{color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--pill);padding:9px 18px;font-weight:700;cursor:pointer}
+
+.aside{position:sticky;top:120px}
+.aside .card{padding:14px}
+.aside h4{font-size:15px;margin-bottom:8px}
+.nchart{width:100%;height:auto;display:block}
+.nchart .cell{fill:var(--chart-bg);stroke:var(--chart-line);stroke-width:1.2}
+.nchart .sg{fill:var(--muted);font-size:9px;font-family:var(--font-body)}
+.nchart .pl{fill:var(--accent-text);font-size:11px;font-weight:700;font-family:var(--font-body)}
+.nchart .h4{fill:var(--accent-soft)}
+.legend{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* discover */
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc-item{background:var(--surface);border:var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
+.acc-q{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-weight:700;font-family:var(--font-head);font-style:var(--head-style);font-size:16px;color:var(--text)}
+.acc-q:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.acc-q .pm{margin-left:auto;flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-family:var(--font-body);font-style:normal;transition:transform .2s}
+.acc-q[aria-expanded="true"] .pm{transform:rotate(45deg)}
+.acc-a{padding:0 16px 14px;color:var(--text);line-height:1.6}
+.acc-a[hidden]{display:none}
+.acc-a a{font-weight:700;text-decoration:none}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:var(--surface);border:var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:16px;display:flex;gap:12px;align-items:flex-start}
+.tile .ti{flex:0 0 52px;height:52px;border-radius:var(--radius-lg);background:var(--accent-soft);display:grid;place-items:center}
+.tile .ti svg{width:30px;height:30px;fill:none;stroke:var(--accent-text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile h4{font-size:16px;margin-bottom:3px}
+.tile p{margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.tile a{font-size:13.5px;font-weight:700;text-decoration:none}
+
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 4px;border-top:1px solid var(--border)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1c1f24;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:100}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* =====================================================================
+   PER-THEME DECORATION / SHAPES
+   ===================================================================== */
+/* 2 Temple */
+[data-theme="2"] .band{display:block;height:18px;background:radial-gradient(circle,#b5340e 2.2px,transparent 2.8px) 0 0/16px 16px,radial-gradient(circle,#c8901a 1.6px,transparent 2.2px) 8px 8px/16px 16px;border-top:2px solid #c8901a;border-bottom:2px solid #c8901a;padding:0}
+[data-theme="2"] .topbar{background:linear-gradient(#fffaf0,#fff3dc);border-bottom:3px double #c8901a}
+[data-theme="2"] .sec-h h2{color:#8c2a0a}
+[data-theme="2"] .sec-h h2::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;background:#c8901a;transform:rotate(45deg);vertical-align:1px}
+[data-theme="2"] .med .ring{fill:#fff3dc;stroke:#c8901a;stroke-width:2.5}
+[data-theme="2"] .med .ring2{stroke:#b5340e;stroke-width:1.5;stroke-dasharray:1 4;stroke-linecap:round}
+[data-theme="2"] .card,[data-theme="2"] .tile{border-top:4px solid var(--accent)}
+/* 3 Cosmic */
+[data-theme="3"] .topbar{background:rgba(10,8,40,.55);border-bottom:1px solid rgba(214,205,255,.18);backdrop-filter:blur(8px)}
+[data-theme="3"] .card,[data-theme="3"] .med,[data-theme="3"] .tile,[data-theme="3"] .acc-item,[data-theme="3"] .tabs{backdrop-filter:blur(10px)}
+[data-theme="3"] .med .ring{fill:rgba(225,220,255,.26);stroke:rgba(214,205,255,.5);stroke-width:1}
+[data-theme="3"] .med .sym{filter:drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 8px var(--pc))}
+[data-theme="3"] .tab[aria-selected="true"]{box-shadow:0 0 18px rgba(242,193,78,.55)}
+[data-theme="3"] .fact{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)}
+[data-theme="3"] .sec-h h2{text-transform:uppercase;font-size:17px;letter-spacing:.14em}
+[data-theme="3"] .tl-win{box-shadow:0 0 14px var(--ok)}
+[data-theme="3"] .nchart .h4{fill:rgba(242,193,78,.16)}
+[data-theme="3"] .tb-theme select{background:rgba(255,255,255,.08)}
+/* 4 Royal */
+[data-theme="4"] .topbar{background:#5a0f1c;border-bottom:4px double #c9a24f}
+[data-theme="4"] .topbar .brand,[data-theme="4"] .nav a.on{color:#f8e9c4}
+[data-theme="4"] .nav a{color:#e6cf9e}
+[data-theme="4"] .nav a.on{background:rgba(255,255,255,.12)}
+[data-theme="4"] .tb-theme{color:#e6cf9e}
+[data-theme="4"] .band{display:block;height:10px;border-top:3px double #a8802a;border-bottom:3px double #a8802a}
+[data-theme="4"] .hero{border:3px double #c9a24f}
+[data-theme="4"] .fact{background:rgba(248,233,196,.14);color:#f8e9c4;border-color:rgba(248,233,196,.35)}
+[data-theme="4"] .sec-h h2{font-variant:small-caps;font-size:22px;color:#5a0f1c}
+[data-theme="4"] .sec-h h2::after{content:" \2766";color:#a8802a;font-size:.8em}
+[data-theme="4"] .med .ring{fill:#f6e8c5;stroke:#a8802a;stroke-width:2}
+[data-theme="4"] .med .ring2{stroke:#a8802a;stroke-width:1}
+[data-theme="4"] .med .sym{filter:sepia(.45) saturate(.85)}
+[data-theme="4"] .tab{border-radius:3px}
+[data-theme="4"] .tab[aria-selected="true"]{box-shadow:inset 0 0 0 2px #c9a24f}
+/* 5 Ink */
+[data-theme="5"] .topbar{border-bottom:1px solid #111}
+[data-theme="5"] .brand{font-family:Georgia,serif;font-weight:400;font-size:22px;letter-spacing:.02em}
+[data-theme="5"] .hero{border-top:1px solid #111;border-bottom:1px solid #111;min-height:200px}
+[data-theme="5"] .hero h1{font-size:clamp(34px,6vw,64px);font-weight:400}
+[data-theme="5"] .hero-kicker{color:#c4102b}
+[data-theme="5"] .fact{background:none;border:1px solid #111;color:#111}
+[data-theme="5"] .card,[data-theme="5"] .med,[data-theme="5"] .tile,[data-theme="5"] .acc-item{border-top:1px solid #111}
+[data-theme="5"] .tabs{border-top:1px solid #111;border-bottom:1px solid #111;padding:10px 0;background:transparent}
+[data-theme="5"] .tab[aria-selected="true"]{background:#111;color:#fff;border-color:#111;box-shadow:none}
+[data-theme="5"] .tab .new{background:#c4102b}
+[data-theme="5"] .sec-h h2{font-size:28px}
+[data-theme="5"] .med{background:transparent}
+[data-theme="5"] .med .ring{fill:none;stroke:#111;stroke-width:1}
+[data-theme="5"] .med .sym *{fill:none;stroke:#111;stroke-width:1.5}
+[data-theme="5"] .med .sym .k{stroke:#c4102b}
+[data-theme="5"] .verdict .big{font-size:clamp(30px,4.6vw,48px)}
+[data-theme="5"] .qbubble .bubble{background:none;border-left:3px solid #c4102b;border-radius:0;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:19px}
+[data-theme="5"] .chip .ic,[data-theme="5"] .tile .ti,[data-theme="5"] .qbubble .av,[data-theme="5"] .acc-q .pm{background:none;border:1px solid #111;border-radius:0}
+[data-theme="5"] .chip .ic svg,[data-theme="5"] .tile .ti svg{stroke:#111}
+/* 6 Rose */
+[data-theme="6"] .band{display:block;height:22px;background:radial-gradient(circle at 50% 100%,transparent 9px,#e7b9bf 9.5px,#e7b9bf 10.5px,transparent 11px) 0 0/22px 22px repeat-x}
+[data-theme="6"] .med .ring{fill:#fdeef0;stroke:#d9a0a8;stroke-width:1.5}
+[data-theme="6"] .med .ring2{stroke:#e7c3c7;stroke-width:1}
+[data-theme="6"] .sec-h h2{color:#8e3b62;font-size:24px}
+[data-theme="6"] .fact{background:rgba(255,255,255,.7);color:#3b1e33}
+[data-theme="6"] .tab[aria-selected="true"]{background:linear-gradient(120deg,#b76e79,#8e3b62)}
+/* 7 Little Stars */
+[data-theme="7"] .topbar{background:#fff;border-bottom:4px dashed #a9d6f5}
+[data-theme="7"] .brand{color:#d63d4a;font-size:21px}
+[data-theme="7"] .hero{min-height:220px}
+[data-theme="7"] .hero h1{font-size:clamp(30px,4.6vw,46px)}
+[data-theme="7"] .med{border-width:3px}
+[data-theme="7"] .med .ring{fill:#fff;stroke:var(--pc);stroke-width:3}
+[data-theme="7"] .med .face{display:inline}
+[data-theme="7"] .med .nm{font-size:15px}
+[data-theme="7"] .sec-h h2{font-size:23px;color:#1d3557}
+[data-theme="7"] .sec-h h2::after{content:" \2605";color:#f2b705}
+[data-theme="7"] .tab{padding:9px 17px;font-size:15px}
+[data-theme="7"] .tab[aria-selected="true"]{box-shadow:0 4px 0 #a32a35}
+[data-theme="7"] .btn{box-shadow:0 4px 0 #a32a35}
+[data-theme="7"] .chip{border-width:3px}
+[data-theme="7"] .chip:nth-child(3n+1) .ic{background:#fff1b0}
+[data-theme="7"] .chip:nth-child(3n+2) .ic{background:#d3f5ea}
+[data-theme="7"] .tl-track{height:24px}
+[data-theme="7"] .verdict .big{font-size:clamp(28px,4vw,40px)}
+/* 8 Executive */
+[data-theme="8"] .topbar{background:#0f2342;border-bottom:2px solid #a8834a}
+[data-theme="8"] .brand{color:#fff}
+[data-theme="8"] .nav a{color:#c3cfdf}
+[data-theme="8"] .nav a.on{color:#fff;background:rgba(255,255,255,.12)}
+[data-theme="8"] .tb-theme{color:#c3cfdf}
+[data-theme="8"] .tb-theme select{background:#1c3a66;color:#fff;border-color:#36557f}
+[data-theme="8"] .body{gap:14px}
+[data-theme="8"] .hero{min-height:150px;border-bottom:3px solid #a8834a}
+[data-theme="8"] .hero h1{font-size:clamp(24px,3vw,32px)}
+[data-theme="8"] .fact{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:6px 12px}
+[data-theme="8"] .sec-h h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#4a5a70}
+[data-theme="8"] .med{padding:8px 4px;border-top:3px solid var(--pc)}
+[data-theme="8"] .med svg{width:46px;height:46px}
+[data-theme="8"] .med .ring{fill:#f4f6f9;stroke:#d2d9e2}
+[data-theme="8"] .tab{font-size:13px;padding:6px 12px}
+[data-theme="8"] .tab[aria-selected="true"]{box-shadow:inset 0 -3px 0 #a8834a}
+[data-theme="8"] .card{padding:14px}
+[data-theme="8"] .card h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#4a5a70}
+[data-theme="8"] .verdict .tech{color:#a8834a;color:#7a5d2c}
+[data-theme="8"] .tl-win{background:#a8834a;box-shadow:0 0 0 3px #efe5d3}
+[data-theme="8"] .tl-label i{background:#a8834a}
+[data-theme="8"] .tl-label b{color:#7a5d2c}
+/* 9 Sandal & Jade */
+[data-theme="9"] .topbar{background:#fffaf2}
+[data-theme="9"] .band{display:block;height:20px;background:radial-gradient(ellipse 7px 4px at 50% 50%,#1d6b58 90%,transparent 100%) 0 0/24px 20px,radial-gradient(circle,#b8973f 1.6px,transparent 2px) 12px 0/24px 20px;opacity:.55}
+[data-theme="9"] .med .ring{fill:#f1e9da;stroke:#1d6b58;stroke-width:1.2;stroke-dasharray:3 3}
+[data-theme="9"] .med .ring2{stroke:#b8973f;stroke-width:.8}
+[data-theme="9"] .sec-h h2{color:#1d4f42}
+[data-theme="9"] .sec-h h2::before{content:"";display:inline-block;width:18px;height:10px;margin-right:8px;background:#1d6b58;border-radius:0 100% 0 100%;vertical-align:2px}
+[data-theme="9"] .fact{background:rgba(255,255,255,.7)}
+/* 10 Sunrise */
+[data-theme="10"] .topbar{background:#ffc914;border-bottom:2px solid #111}
+[data-theme="10"] .brand{font-family:"Arial Black",sans-serif}
+[data-theme="10"] .nav a{color:#111}
+[data-theme="10"] .nav a.on{background:#fff;border:2px solid #111}
+[data-theme="10"] .tb-theme{color:#111}
+[data-theme="10"] .tb-theme select{background:#fff;border:2px solid #111}
+[data-theme="10"] .hero h1{font-size:clamp(28px,4.6vw,48px)}
+[data-theme="10"] .fact{background:#fff;border:2px solid #111;color:#111;font-weight:600}
+[data-theme="10"] .med .ring{fill:#fff;stroke:#111;stroke-width:2.5}
+[data-theme="10"] .tab{box-shadow:3px 3px 0 #111}
+[data-theme="10"] .tab[aria-selected="true"]{border-color:#111;box-shadow:3px 3px 0 #111}
+[data-theme="10"] .btn{border:2px solid #111;box-shadow:3px 3px 0 #111}
+[data-theme="10"] .chip{box-shadow:3px 3px 0 #111}
+[data-theme="10"] .chip .ic,[data-theme="10"] .tile .ti,[data-theme="10"] .acc-q .pm{background:#ffc914;border:2px solid #111}
+[data-theme="10"] .chip .ic svg,[data-theme="10"] .tile .ti svg{stroke:#111}
+[data-theme="10"] .sec-h h2{font-size:22px}
+[data-theme="10"] .tl-track{border:2px solid #111}
+[data-theme="10"] .tl-win{border:2px solid #111;box-shadow:none}
+[data-theme="10"] .qbubble .bubble{border:2px solid #111;background:#fff3c2}
+[data-theme="10"] .acc-q .pm{color:#111}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width:1100px){
+  .grahas{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .ask{grid-template-columns:minmax(0,1fr)}
+  .aside{position:static;max-width:340px;width:100%;margin:0 auto}
+}
+@media (max-width:640px){
+  .pv-title{display:none}
+  .pv-btn .pv-name{display:none}
+  .stage,.overview{padding:0 6px}
+  .mock{border-radius:8px}
+  .topbar{padding:8px 12px;gap:8px}
+  .tb-theme{margin-left:0}
+  .body{padding:12px;gap:14px}
+  .hero{flex-direction:column;min-height:0}
+  .hero-art{position:relative;width:100%;height:120px;order:-1}
+  .hero-text{max-width:none;padding:14px 16px 18px}
+  .grahas{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .card{padding:14px}
+  .chips{grid-template-columns:minmax(0,1fr)}
+  .tab{padding:6px 11px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= Preview switcher ================= -->
+<div class="pv-bar" role="region" aria-label="Theme switcher">
+  <div class="pv-row">
+    <span class="pv-title">KP Jyotish · Themes</span>
+    <button class="pv-nav" id="prev" title="Previous theme (Left arrow)">&#9664; Prev</button>
+    <div class="pv-themes" id="pvThemes" role="group" aria-label="Choose theme"></div>
+    <button class="pv-nav" id="next" title="Next theme (Right arrow)">Next &#9654;</button>
+    <button class="pv-nav ov" id="ovBtn" aria-pressed="false" aria-controls="overview">Overview</button>
+  </div>
+  <div class="pv-desc" id="pvDesc"></div>
+</div>
+
+<section class="overview" id="overview" hidden aria-label="All themes overview">
+  <div class="ov-grid" id="ovGrid"></div>
+</section>
+
+<!-- ================= Mock app screen ================= -->
+<div class="stage">
+<div class="mock" id="mock" data-theme="1">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 4 L28 16 L16 28 L4 16 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
+      KP Jyotish
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="#" class="on" onclick="return false">Clients</a>
+      <a href="#" onclick="return false">Quick horary</a>
+      <a href="#" onclick="return false">Settings</a>
+    </nav>
+    <label class="tb-theme">Theme
+      <select id="tbSelect" aria-label="Theme"></select>
+    </label>
+  </header>
+
+  <main class="body">
+    <!-- hero -->
+    <section class="hero" aria-label="Client">
+      <div class="hero-text">
+        <div class="hero-kicker" id="heroKicker">Client chart</div>
+        <h1>Example Chart</h1>
+        <div class="deva">उदाहरण कुंडली</div>
+        <div class="bd">Born 09 Apr 1957 · 08:45 · Allahabad</div>
+        <div class="facts">
+          <span class="fact"><b>Lagna</b> Taurus</span>
+          <span class="fact"><b>Dasha</b> Rahu – Venus</span>
+          <span class="fact"><b>Moon star</b> Shravana</span>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </section>
+    <div class="band" aria-hidden="true"></div>
+
+    <!-- navagraha -->
+    <section aria-label="Navagraha">
+      <div class="sec-h"><h2>The nine planets</h2><small>Navagraha</small></div>
+      <div class="grahas" id="grahas"></div>
+    </section>
+
+    <!-- tabs -->
+    <nav class="tabs" role="tablist" aria-label="Chart sections" id="tabs"></nav>
+
+    <!-- ask panel -->
+    <section class="ask" aria-label="Ask">
+      <div class="col">
+        <div class="card">
+          <div class="qbubble"><div class="av" aria-hidden="true">Q</div><div class="bubble">Should I buy a house? When is the best time?</div></div>
+          <div class="verdict">
+            <div class="tech">CONDITIONAL — leaning YES</div>
+            <div class="big"><span class="dot" aria-hidden="true"></span>Likely, with some conditions</div>
+          </div>
+          <div class="tl" aria-label="Timeline 2026 to 2031">
+            <div class="tl-track">
+              <div class="tl-now"><span>Now</span></div>
+              <div class="tl-win" title="mid-Dec 2029 – early May 2030"></div>
+            </div>
+            <div class="tl-years"><span style="left:0">2026</span><span style="left:20%">2027</span><span style="left:40%">2028</span><span style="left:60%">2029</span><span style="left:80%">2030</span><span style="left:100%">2031</span></div>
+            <div class="tl-label"><i aria-hidden="true"></i><span><b>mid-Dec 2029 – early May 2030</b> · most promising</span></div>
+          </div>
+        </div>
+
+        <div class="card prose">
+          <h3>What this means for you</h3>
+          <p>Your chart says yes to a home of your own — but it asks for patience, and it tells you when to move. The strongest stretch runs from mid-December 2029 to early May 2030, when the forces behind ownership, funding and fulfilment of a wish line up together. Before then, you may find deals that look right and then slip away; the chart shows one pull towards letting go of property, so do not rush the first offer you see. Use the months before the window to get the money side ready. Would you like to know whether the loan will come through easily, or which month inside that window is the strongest?</p>
+        </div>
+
+        <div class="card prose">
+          <h3>Astrological basis</h3>
+          <p>The 4th cusp in Leo decides property. Its sub-lord Venus signifies houses 1, 2, 5, 6, 11 and 12 — 11 (fulfilment) and 12 (investment and outlay) support the purchase, while 5 (loss of ownership) opposes it. Timing is strongest in the Rahu dasha–bhukti–antara running mid-December 2029 to early May 2030.</p>
+          <details class="tech">
+            <summary>Technical working (for the astrologer) <span class="car">&#9656;</span></summary>
+            <pre>Cusp IV  Leo   CSL Venus  → 1 2 5 6 11 12
+Positive: 4 11 12   Negative: 3 5
+DBA window: Rahu–Venus–Saturn (sample, decorative)</pre>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>Ask next</h3>
+          <div class="chips" id="chips"></div>
+          <form class="own" onsubmit="toast('Question sent (mock)');return false">
+            <input type="text" placeholder="Or type your own question…" aria-label="Your own question">
+            <button class="btn" type="submit">Ask</button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <div class="card">
+          <h4>Rasi chart · North Indian</h4>
+          <svg class="nchart" id="nchart" viewBox="-3 -3 206 206" role="img" aria-label="Decorative North Indian chart, Taurus lagna"></svg>
+          <div class="legend">Highlighted: 4th house (Leo) — property</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- discover -->
+    <section aria-label="Discover">
+      <div class="sec-h"><h2>Discover what your horoscope can tell you</h2></div>
+      <div class="acc" id="acc"></div>
+    </section>
+
+    <!-- what we offer -->
+    <section aria-label="What we offer">
+      <div class="sec-h"><h2>What we offer</h2></div>
+      <div class="svc" id="svc"></div>
+    </section>
+
+    <footer class="foot">Guidance based on KP rules — not a certainty.</footer>
+  </main>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ------------------------------------------------------------ theme data */
+const THEMES = [
+  {n:1, name:"Classic Slate", aud:"Current app look", mood:"plain, calm, familiar", current:true, kicker:"Client chart"},
+  {n:2, name:"Navagraha Temple", aud:"Traditional families", mood:"warm, devotional, festive", kicker:"Shubham · Client chart"},
+  {n:3, name:"Cosmic Night", aud:"Young adults", mood:"modern mystic, dreamy, glowing", kicker:"Your sky, decoded"},
+  {n:4, name:"Royal Heritage", aud:"Mature, traditional clients", mood:"dignified, ornate, manuscript", kicker:"Janma Patrika"},
+  {n:5, name:"Minimal Ink", aud:"The design-minded", mood:"editorial, quiet, precise", kicker:"Chart No. 01"},
+  {n:6, name:"Rose Dawn", aud:"Women clients", mood:"soft, elegant, reassuring", kicker:"Your personal reading"},
+  {n:7, name:"Little Stars", aud:"Children and parents", mood:"playful, friendly, simple words", kicker:"Let's look at the stars!"},
+  {n:8, name:"Executive Navy", aud:"Middle-aged professionals", mood:"restrained, dashboard, efficient", kicker:"Client · Overview"},
+  {n:9, name:"Sandal & Jade", aud:"Wellness-minded clients", mood:"calm, meditative, natural", kicker:"Breathe · Reflect · Know"},
+  {n:10, name:"Sunrise", aud:"Everyday consumers", mood:"bright, bold, cheerful", kicker:"Good morning!"},
+];
+
+/* ------------------------------------------------------------ hero art (original SVG) */
+function heroArt(n,sx=''){
+  const V='viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"';
+  switch(n){
+  case 1: return `<svg ${V}><g fill="none" stroke="#c9d3e0" stroke-width="1.2"><circle cx="300" cy="90" r="70"/><circle cx="300" cy="90" r="45"/><path d="M300 20 L370 90 L300 160 L230 90Z"/></g><circle cx="300" cy="90" r="6" fill="#34588a" opacity=".5"/></svg>`;
+  case 2: { // torana arch + diya + kolam dots
+    let dots=''; for(let i=0;i<9;i++){dots+=`<circle cx="${200+i*22}" cy="168" r="2.4" fill="#8c2a0a" opacity=".7"/>`;}
+    let bells=''; for(let i=0;i<7;i++){const x=230+i*22; bells+=`<line x1="${x}" y1="52" x2="${x}" y2="66" stroke="#7a2a06" stroke-width="1.2"/><path d="M${x-5} 72 Q${x} 60 ${x+5} 72Z" fill="#c8901a" stroke="#7a2a06" stroke-width=".8"/>`;}
+    return `<svg ${V}>
+    <g fill="#9e2b0a" opacity=".92">
+      <rect x="208" y="40" width="18" height="140" rx="2"/><rect x="374" y="40" width="18" height="140" rx="2"/>
+      <rect x="202" y="168" width="30" height="12"/><rect x="368" y="168" width="30" height="12"/>
+      <path d="M196 44 Q300 -14 404 44 L404 54 Q300 0 196 54Z"/>
+      <path d="M200 30 l6 -12 l6 12z M388 30 l6 -12 l6 12z"/>
+    </g>
+    <path d="M226 52 Q300 6 374 52" fill="none" stroke="#c8901a" stroke-width="3"/>
+    <path d="M226 52 q9 9 18 0 q9 9 18 0 q9 9 18 0 q9 9 18 0 q9 9 18 0 q9 9 18 0 q9 9 18 0 q9 9 18 0" fill="none" stroke="#c8901a" stroke-width="2"/>
+    ${bells}
+    <g transform="translate(300,140)">
+      <path d="M-30 0 Q0 26 30 0 Z" fill="#8c2a0a"/><path d="M-30 0 Q0 8 30 0" fill="none" stroke="#c8901a" stroke-width="2"/>
+      <path d="M0 -4 C-9 -16 -3 -30 0 -38 C3 -30 9 -16 0 -4Z" fill="#ffd23f" stroke="#e46a12" stroke-width="1.5"/>
+      <path d="M0 -8 C-3 -14 -1 -21 0 -25 C1 -21 3 -14 0 -8Z" fill="#fff6c8"/>
+    </g>
+    ${dots}</svg>`;}
+  case 3: {
+    const pts=[[230,40],[262,70],[300,52],[338,88],[372,60],[352,130],[300,120]];
+    let lines='';for(let i=0;i<pts.length-1;i++){lines+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i+1][0]}" y2="${pts[i+1][1]}"/>`;}
+    let st=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#fff"/>`).join('');
+    return `<svg ${V}><defs><radialGradient id="g3a${sx}"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".55" stop-color="#f2c14e" stop-opacity=".6"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g3b${sx}"><stop offset="0" stop-color="#c9b8ff"/><stop offset=".5" stop-color="#7b5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="190" cy="120" r="46" fill="url(#g3b${sx})"/><circle cx="190" cy="120" r="14" fill="#9d86ff"/>
+    <circle cx="335" cy="35" r="34" fill="url(#g3a${sx})"/><circle cx="335" cy="35" r="10" fill="#ffe08a"/>
+    <ellipse cx="190" cy="120" rx="30" ry="7" fill="none" stroke="#e2d9ff" stroke-width="1.2" opacity=".8"/>
+    <g stroke="#d9d1ff" stroke-width="1" opacity=".7">${lines}</g>${st}
+    <path d="M270 150 a14 14 0 1 0 12 -22 a11 11 0 1 1 -12 22z" fill="#f4f1e8" opacity=".9"/></svg>`;}
+  case 4: {
+    let leaves='';for(let i=0;i<3;i++){const y=30+i*46;leaves+=`<g transform="translate(${215+i*10},${y})"><rect width="170" height="30" rx="15" fill="#e9d29a" stroke="#a8802a"/><circle cx="40" cy="15" r="3" fill="#5a0f1c"/><circle cx="130" cy="15" r="3" fill="#5a0f1c"/><g stroke="#7a5418" stroke-width="1" opacity=".75"><line x1="52" y1="10" x2="118" y2="10"/><line x1="52" y1="15" x2="110" y2="15"/><line x1="52" y1="20" x2="114" y2="20"/></g></g>`;}
+    let rays='';for(let i=0;i<16;i++){rays+=`<line x1="0" y1="-24" x2="0" y2="-32" transform="rotate(${i*22.5})"/>`;}
+    return `<svg ${V}>${leaves}<g transform="translate(212,92)"><circle r="38" fill="#5a0f1c" stroke="#c9a24f" stroke-width="2"/><circle r="33" fill="none" stroke="#c9a24f" stroke-width=".8"/><circle r="16" fill="#c9a24f"/><circle r="11" fill="none" stroke="#5a0f1c" stroke-width="1"/><g stroke="#c9a24f" stroke-width="2">${rays}</g></g></svg>`;}
+  case 5: return `<svg ${V}><g fill="none" stroke="#111" stroke-width="1"><circle cx="300" cy="90" r="75"/><circle cx="300" cy="90" r="50"/><circle cx="300" cy="90" r="25"/><line x1="200" y1="90" x2="400" y2="90" stroke-width=".6"/></g><circle cx="353" cy="55" r="6" fill="#c4102b"/><circle cx="300" cy="90" r="3" fill="#111"/></svg>`;
+  case 6: {
+    // moon phases + lotus
+    const ph=[0,.35,.7,1,.7,.35,0]; let m='';
+    ph.forEach((p,i)=>{const x=200+i*30;const y=34;m+=`<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#b76e79" stroke-width="1.2"/>`;
+      if(p<1){const shade = p===0? `<circle cx="${x}" cy="${y}" r="10" fill="#b76e79" opacity=".55"/>` : `<path d="M${x} ${y-10} a10 10 0 0 ${i<3?0:1} 0 20 a${10*(1-p)} 10 0 0 ${i<3?1:0} 0 -20z" fill="#b76e79" opacity=".55"/>`; m+=shade;}});
+    const petal=(r,c,s)=>`<path d="M0 0 C-14 -20 -10 -46 0 -60 C10 -46 14 -20 0 0Z" transform="rotate(${r}) scale(${s})" fill="${c}" stroke="#8e3b62" stroke-width=".8"/>`;
+    return `<svg ${V}>${m}<g transform="translate(290,165)">${petal(-60,'#f3c0cc',.8)}${petal(60,'#f3c0cc',.8)}${petal(-30,'#eea6b8',.95)}${petal(30,'#eea6b8',.95)}${petal(0,'#e48aa3',1)}<path d="M-70 0 Q0 12 70 0" stroke="#b76e79" stroke-width="2" fill="none"/></g></svg>`;}
+  case 7: return `<svg ${V}>
+    <g fill="#fff"><ellipse cx="230" cy="140" rx="34" ry="16"/><ellipse cx="255" cy="130" rx="24" ry="18"/><ellipse cx="370" cy="40" rx="30" ry="13"/><ellipse cx="350" cy="34" rx="18" ry="13"/></g>
+    <g transform="translate(225,55)"><circle r="24" fill="#ffd23f" stroke="#f2a705" stroke-width="2"/><g stroke="#f2a705" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="-30" x2="0" y2="-38" transform="rotate(${a})"/>`).join('')}</g>
+      <circle cx="-8" cy="-4" r="3" fill="#1d3557"/><circle cx="8" cy="-4" r="3" fill="#1d3557"/><path d="M-9 6 Q0 15 9 6" stroke="#1d3557" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-14" cy="5" r="3.5" fill="#ff9aa2" opacity=".7"/><circle cx="14" cy="5" r="3.5" fill="#ff9aa2" opacity=".7"/></g>
+    <g transform="translate(320,110) rotate(35)">
+      <path d="M0 -50 C16 -32 16 10 12 22 L-12 22 C-16 10 -16 -32 0 -50Z" fill="#fff" stroke="#1d3557" stroke-width="2.5"/>
+      <circle cy="-14" r="8" fill="#8fd0ff" stroke="#1d3557" stroke-width="2.5"/>
+      <path d="M-12 8 L-24 28 L-12 22Z M12 8 L24 28 L12 22Z" fill="#d63d4a" stroke="#1d3557" stroke-width="2"/>
+      <path d="M-7 24 Q0 50 7 24Z" fill="#ffb627"/><path d="M-3 24 Q0 38 3 24Z" fill="#fff3a0"/></g>
+    <g fill="#ffd23f"><path d="M380 120 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z"/><path d="M280 30 l2 5 5 .5 -4 3.5 1 5 -4 -2.5 -4 2.5 1 -5 -4 -3.5 5 -.5z"/></g></svg>`;
+  case 8: {
+    let grid='';for(let x=210;x<=400;x+=24)grid+=`<line x1="${x}" y1="0" x2="${x}" y2="180"/>`;for(let y=12;y<=180;y+=24)grid+=`<line x1="200" y1="${y}" x2="400" y2="${y}"/>`;
+    return `<svg ${V}><g stroke="#ffffff" stroke-opacity=".08">${grid}</g>
+    <polyline points="210,140 240,128 270,134 300,110 330,96 352,70 380,58" fill="none" stroke="#a8834a" stroke-width="2.5"/>
+    <polygon points="210,140 240,128 270,134 300,110 330,96 352,70 380,58 380,180 210,180" fill="#a8834a" opacity=".12"/>
+    <circle cx="352" cy="70" r="5" fill="#a8834a"/><circle cx="352" cy="70" r="10" fill="none" stroke="#a8834a" stroke-opacity=".5"/>
+    <g fill="none" stroke="#c3cfdf" stroke-opacity=".35"><circle cx="300" cy="80" r="60"/><circle cx="300" cy="80" r="34"/></g></svg>`;}
+  case 9: {
+    let petals='';for(let i=0;i<12;i++)petals+=`<path d="M0 -16 C8 -30 8 -44 0 -58 C-8 -44 -8 -30 0 -16Z" transform="rotate(${i*30})"/>`;
+    let inner='';for(let i=0;i<8;i++)inner+=`<circle cx="0" cy="-22" r="5" transform="rotate(${i*45})"/>`;
+    return `<svg ${V}><g transform="translate(305,92)" fill="none" stroke="#1d6b58" stroke-width="1.1" opacity=".55">${petals}<circle r="64"/><circle r="70" stroke-dasharray="2 4"/>${inner}<circle r="10"/></g>
+    <g transform="translate(222,128) rotate(-25)"><path d="M0 0 C18 -30 52 -34 70 -20 C52 -6 18 -2 0 0Z" fill="#1d6b58" opacity=".85"/><path d="M0 0 C24 -14 46 -18 70 -20" stroke="#e3efe8" stroke-width="1" fill="none"/></g>
+    <g transform="translate(236,150) rotate(-60)"><path d="M0 0 C14 -22 40 -26 54 -16 C40 -4 14 -2 0 0Z" fill="#b8973f" opacity=".75"/></g></svg>`;}
+  case 10: return `<svg ${V}><circle cx="330" cy="200" r="92" fill="#fff3a0" stroke="#111" stroke-width="3"/><circle cx="330" cy="200" r="70" fill="#ffde59"/>
+    <g fill="#111"><circle cx="306" cy="160" r="5"/><circle cx="354" cy="160" r="5"/></g><path d="M300 178 Q330 200 360 178" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#111" stroke-width="2.5"><ellipse cx="225" cy="60" rx="32" ry="13"/><ellipse cx="248" cy="52" rx="20" ry="13"/></g></svg>`;
+  }
+  return '';
+}
+
+/* ------------------------------------------------------------ planets */
+const F = (x,y,c='#1d3557')=>`<g class="face"><circle cx="${x-3.6}" cy="${y-1.5}" r="1.7" fill="${c}"/><circle cx="${x+3.6}" cy="${y-1.5}" r="1.7" fill="${c}"/><path d="M${x-4} ${y+2.5} Q${x} ${y+6.5} ${x+4} ${y+2.5}" stroke="${c}" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`;
+const PLANETS = [
+  {nm:"Sun", sk:"Surya", gv:"Soul, father, authority", pc:"#e8590c",
+   s:`<g stroke="#c2410c" stroke-width="2.4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="32" y1="14" x2="32" y2="19" transform="rotate(${a} 32 32)"/>`).join('')}</g><circle cx="32" cy="32" r="10" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/><circle class="k" cx="32" cy="32" r="4" fill="#b91c1c" opacity=".55"/>`, f:[32,33]},
+  {nm:"Moon", sk:"Chandra", gv:"Mind, mother, emotions", pc:"#d9d4c4",
+   s:`<path d="M38 16 A16 16 0 1 0 38 48 A12.5 12.5 0 1 1 38 16Z" fill="#f6f3ea" stroke="#9c9481" stroke-width="1.5"/><circle class="k" cx="23" cy="24" r="1.5" fill="#cfc8b4"/><circle class="k" cx="21" cy="38" r="2" fill="#cfc8b4"/>`, f:[24,32]},
+  {nm:"Mars", sk:"Mangal", gv:"Courage, land, siblings", pc:"#dc2626",
+   s:`<path d="M32 13 L45 41 L19 41Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" stroke-linejoin="round"/><line class="k" x1="32" y1="41" x2="32" y2="51" stroke="#991b1b" stroke-width="2.5" stroke-linecap="round"/>`, f:[32,32]},
+  {nm:"Mercury", sk:"Budh", gv:"Speech, trade, learning", pc:"#16a34a",
+   s:`<path d="M32 13 C46 22 46 40 32 51 C18 40 18 22 32 13Z" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/><path class="k" d="M32 18 V47 M32 27 L38 23 M32 35 L26 31" stroke="#15803d" stroke-width="1.3" fill="none" stroke-linecap="round"/>`, f:[32,37]},
+  {nm:"Jupiter", sk:"Guru", gv:"Wisdom, children, wealth", pc:"#eab308",
+   s:`<path d="M32 22 C26 18 18 18 14 20 V44 C18 42 26 42 32 46Z" fill="#facc15" stroke="#a16207" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 22 C38 18 46 18 50 20 V44 C46 42 38 42 32 46Z" fill="#fde047" stroke="#a16207" stroke-width="1.5" stroke-linejoin="round"/><path class="k" d="M18 27 H28 M18 32 H27 M36 27 H46 M37 32 H46" stroke="#a16207" stroke-width="1"/>`, f:[32,37]},
+  {nm:"Venus", sk:"Shukra", gv:"Love, comforts, vehicles", pc:"#ec4899",
+   s:`<path d="M22 22 L42 22 L49 30 L32 50 L15 30Z" fill="#fdf2f8" stroke="#be185d" stroke-width="1.5" stroke-linejoin="round"/><path class="k" d="M15 30 H49 M22 22 L27 30 L32 50 L37 30 L42 22 M27 30 L32 22 L37 30" fill="none" stroke="#db2777" stroke-width="1"/>`, f:[32,37]},
+  {nm:"Saturn", sk:"Shani", gv:"Work, discipline, delay", pc:"#1e3a8a",
+   s:`<circle cx="32" cy="32" r="11" fill="#1e3a8a" stroke="#172554" stroke-width="1.5"/><ellipse class="k" cx="32" cy="33" rx="21" ry="6" fill="none" stroke="#60a5fa" stroke-width="2.2" transform="rotate(-18 32 33)"/>`, f:[32,32], fc:'#fff'},
+  {nm:"Rahu", sk:"Rahu", gv:"Desire, foreign, surprises", pc:"#6b7280",
+   s:`<circle cx="32" cy="32" r="13" fill="#9ca3af" stroke="#4b5563" stroke-width="1.5"/><path d="M32 19 A13 13 0 0 1 32 45 A9 13 0 0 0 32 19Z" fill="#374151"/><path class="k" d="M15 48 q5 -5 10 0 q5 5 10 0" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round"/>`, f:[27,32]},
+  {nm:"Ketu", sk:"Ketu", gv:"Detachment, insight, past", pc:"#92400e",
+   s:`<path class="k" d="M24 28 L50 16 M24 32 L52 26 M24 36 L50 38" stroke-width="3" stroke-linecap="round" fill="none" stroke="#b45309"/><path class="k" d="M24 32 L52 26" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/><path class="k" d="M24 36 L50 38" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="32" r="9" fill="#a16207" stroke="#78350f" stroke-width="1.5"/>`, f:[22,33]},
+];
+function renderPlanets(){
+  document.getElementById('grahas').innerHTML = PLANETS.map(p=>`
+    <div class="med" style="--pc:${p.pc}">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring2" cx="32" cy="32" r="31"/><circle class="ring" cx="32" cy="32" r="27"/><g class="sym">${p.s}</g>${F(p.f[0],p.f[1],p.fc)}</svg>
+      <div class="nm">${p.nm}</div><div class="sk">${p.sk}</div><div class="gv">${p.gv}</div>
+    </div>`).join('');
+}
+
+/* ------------------------------------------------------------ tabs */
+const TABS=["Charts","Planets & cusps","Panchang & 4-step","Significators","Dasha","Ruling planets","Predictions","Ask","Horary","Transits","Discover","What we offer"];
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = TABS.map(t=>`<button class="tab" role="tab" aria-selected="${t==='Ask'}">${t.replace('&','&amp;')}${(t==='Discover'||t==='What we offer')?'<span class="new">New</span>':''}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+    if(b.textContent.startsWith('Ask')) return; toast('Mock only — the Ask tab is shown');}));
+}
+
+/* ------------------------------------------------------------ north chart */
+function renderChart(){
+  const S=200, P={TL:[0,0],T:[S/2,0],TR:[S,0],R:[S,S/2],BR:[S,S],B:[S/2,S],BL:[0,S],L:[0,S/2],C:[S/2,S/2],ITL:[S/4,S/4],ITR:[3*S/4,S/4],IBR:[3*S/4,3*S/4],IBL:[S/4,3*S/4]};
+  const H={1:[P.T,P.ITL,P.C,P.ITR],2:[P.TL,P.T,P.ITL],3:[P.TL,P.ITL,P.L],4:[P.L,P.ITL,P.C,P.IBL],5:[P.L,P.IBL,P.BL],6:[P.BL,P.IBL,P.B],7:[P.B,P.IBL,P.C,P.IBR],8:[P.B,P.IBR,P.BR],9:[P.BR,P.IBR,P.R],10:[P.R,P.IBR,P.C,P.ITR],11:[P.R,P.ITR,P.TR],12:[P.TR,P.ITR,P.T]};
+  const pl={1:["As","Ma"],5:["Ju"],6:["Ra"],7:["Sa"],9:["Mo"],11:["Su","Me","Ve"],12:["Ke"]};
+  let out='';
+  for(let h=1;h<=12;h++){
+    const poly=H[h], c=poly.reduce((a,p)=>[a[0]+p[0]/poly.length,a[1]+p[1]/poly.length],[0,0]);
+    const sign=((h)%12)+1; // lagna Taurus(2): house h -> sign h+1
+    out+=`<polygon class="cell${h===4?' h4':''}" points="${poly.map(p=>p.join(',')).join(' ')}"/>`;
+    // sign number placed toward the inner vertex of the house
+    const inner = poly.length===4 ? P.C : poly.find(p=>p[0]%100!==0||p[1]%100!==0) ;
+    const sx = c[0]+(inner[0]-c[0])*0.55, sy = c[1]+(inner[1]-c[1])*0.55;
+    out+=`<text class="sg" x="${sx.toFixed(1)}" y="${(sy+3).toFixed(1)}" text-anchor="middle">${sign}</text>`;
+    const list=pl[h]||[]; const lh=12, y0=c[1]-((list.length-1)*lh)/2 + (poly.length===4?-6:0);
+    list.forEach((t,i)=>{out+=`<text class="pl" x="${c[0].toFixed(1)}" y="${(y0+i*lh+4).toFixed(1)}" text-anchor="middle">${t}</text>`;});
+  }
+  document.getElementById('nchart').innerHTML=out;
+}
+
+/* ------------------------------------------------------------ ask-next chips */
+const IC={
+  bank:'<path d="M3 10 L12 4 L21 10 Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="1.6"/>',
+  home:'<path d="M3 11 L12 4 L21 11"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+  up:'<path d="M3 17 L9 11 L13 15 L21 7"/><path d="M15 7h6v6"/>',
+  car:'<path d="M5 16 L6.5 10.5 Q7 9 8.5 9 H15.5 Q17 9 17.5 10.5 L19 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/>',
+  pin:'<path d="M12 21 C7 15 5 12 5 9 A7 7 0 0 1 19 9 C19 12 17 15 12 21Z"/><circle cx="12" cy="9" r="2.5"/>',
+};
+const QS=[["bank","Will my home loan be approved easily?"],["cal","Which month in that window is the strongest for registration?"],["home","Is it better to buy a ready home or build one?"],["up","Will this property bring gains if I sell later?"],["car","Is a new vehicle coming in the same period?"],["pin","Will I move to a new city for this home?"]];
+function renderChips(){
+  document.getElementById('chips').innerHTML = QS.map(([i,q])=>`<button class="chip" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span>${q}</span></button>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>toast('Would ask: '+c.textContent.trim())));
+}
+
+/* ------------------------------------------------------------ discover accordion (one open at a time) */
+const ACC=[
+  ["What can this app do for me?","It reads your birth chart with KP rules and answers real-life questions — home, marriage, career, health — in plain words, with a time window for when things are most likely."],
+  ["Why is KP astrology known for precise timing?","KP divides each star into finer “sub” portions, so two people born minutes apart can get different answers. That fine division lets it narrow events down to months, not just years."],
+  ["Can it tell me WHEN, not just IF?","Yes. It first checks whether your chart promises the event, then looks through your planetary periods (dashas) and transits to find the stretch when it is most likely to happen."],
+  ["What is a horary question, and when should I use it?","Horary answers one sincere question using a number you pick between 1 and 249, without needing a birth time. Use it when your birth time is unknown or for a single pressing matter."],
+];
+function renderAcc(){
+  const box=document.getElementById('acc');
+  box.innerHTML = ACC.map(([q,a],i)=>`<div class="acc-item"><button class="acc-q" id="aq${i}" aria-expanded="${i===0}" aria-controls="aa${i}">${q}<span class="pm" aria-hidden="true">+</span></button><div class="acc-a" id="aa${i}" role="region" aria-labelledby="aq${i}" ${i===0?'':'hidden'}>${a} <a href="#" class="km">Know more &rarr;</a></div></div>`).join('');
+  box.querySelectorAll('.acc-q').forEach(btn=>btn.addEventListener('click',()=>{
+    const open = btn.getAttribute('aria-expanded')==='true';
+    box.querySelectorAll('.acc-q').forEach(b=>{b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;});
+    if(!open){btn.setAttribute('aria-expanded','true');document.getElementById(btn.getAttribute('aria-controls')).hidden=false;}
+  }));
+  box.querySelectorAll('.km').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Opens the detailed page');}));
+}
+
+/* ------------------------------------------------------------ services */
+const SV=[
+  ["Kundali & charts","Your birth chart drawn clearly, North or South style.",'<rect x="4" y="4" width="24" height="24"/><path d="M4 4 L28 28 M28 4 L4 28 M16 4 L28 16 L16 28 L4 16 Z"/>'],
+  ["Marriage & relationships","When the right match and the wedding are likely.",'<circle cx="12" cy="19" r="7"/><circle cx="20" cy="19" r="7"/><path d="M14 8 L16 5 L18 8 L16 10Z"/>'],
+  ["Career & money","Job change, promotion, business and gains.",'<rect x="4" y="11" width="24" height="15" rx="2"/><path d="M12 11 V8 Q12 6 14 6 H18 Q20 6 20 8 V11 M4 17 H28"/><circle cx="16" cy="17" r="2"/>'],
+  ["Health & well-being","Sensitive periods and when recovery is favoured.",'<path d="M16 27 C8 21 4 16 4 11 A6 6 0 0 1 16 9 A6 6 0 0 1 28 11 C28 16 24 21 16 27Z"/><path d="M9 16 H13 L15 12 L17 20 L19 16 H23"/>'],
+  ["Horary (ask by number)","Pick a number 1–249 and ask one sincere question.",'<rect x="5" y="5" width="22" height="22" rx="4"/><path d="M12 10 L11 22 M20 10 L19 22 M9 14 H23 M9 18 H23"/>'],
+  ["Timing by dasha","Find the months when events are most likely.",'<path d="M9 4 H23 M9 28 H23 M10 4 C10 12 22 14 22 16 C22 18 10 20 10 28 M22 4 C22 12 10 14 10 16 C10 18 22 20 22 28"/>'],
+];
+function renderSvc(){
+  document.getElementById('svc').innerHTML = SV.map(([h,p,ic])=>`<div class="tile"><div class="ti"><svg viewBox="0 0 32 32" aria-hidden="true">${ic}</svg></div><div><h4>${h}</h4><p>${p}</p><a href="#" class="km">Explain more &rarr;</a></div></div>`).join('');
+  document.querySelectorAll('#svc .km').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Opens the detailed page');}));
+}
+
+/* ------------------------------------------------------------ switcher / overview */
+let cur=1;
+const mock=document.getElementById('mock');
+function sw(n){const t=document.createElement('div');t.setAttribute('data-theme',n);document.body.appendChild(t);const cs=getComputedStyle(t);const r=[cs.getPropertyValue('--sw1'),cs.getPropertyValue('--sw2'),cs.getPropertyValue('--sw3')].map(s=>s.trim());t.remove();return r;}
+function renderSwitcher(){
+  const box=document.getElementById('pvThemes'), sel=document.getElementById('tbSelect'), ov=document.getElementById('ovGrid');
+  THEMES.forEach(t=>{
+    const c=sw(t.n); t.sw=c;
+    const b=document.createElement('button'); b.className='pv-btn'; b.dataset.n=t.n; b.setAttribute('aria-pressed','false'); b.title=t.name;
+    b.innerHTML=`<span class="pv-num">${t.n}</span><span class="pv-name">${t.name}</span><span class="pv-sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>`;
+    b.addEventListener('click',()=>setTheme(t.n)); box.appendChild(b);
+    const o=document.createElement('option'); o.value=t.n; o.textContent=`${t.n}. ${t.name}`; sel.appendChild(o);
+    const card=document.createElement('button'); card.className='ov-card'; card.setAttribute('data-theme',t.n);
+    card.innerHTML=`<div class="ov-hero">${heroArt(t.n,'ov')}</div><div class="ov-body"><div class="ov-sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div><p class="ov-name">${t.n}. ${t.name}</p><p class="ov-aud">${t.aud} · ${t.mood}</p></div>`;
+    card.addEventListener('click',()=>{setTheme(t.n);mock.scrollIntoView({behavior:'smooth',block:'start'});});
+    ov.appendChild(card);
+  });
+  sel.addEventListener('change',()=>setTheme(+sel.value));
+}
+function setTheme(n){
+  n=((n-1+10)%10)+1; cur=n; const t=THEMES[n-1];
+  mock.setAttribute('data-theme',n);
+  document.getElementById('heroArt').innerHTML=heroArt(n);
+  document.getElementById('heroKicker').textContent=t.kicker;
+  document.querySelectorAll('.pv-btn').forEach(b=>{const on=+b.dataset.n===n;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'});});
+  document.getElementById('tbSelect').value=n;
+  document.getElementById('pvDesc').innerHTML=`<b>${n}. ${t.name}</b>${t.current?'<span class="cur">Current</span>':''} — for ${t.aud.toLowerCase()} · mood: ${t.mood} <span class="pv-hint">· ← → to switch</span>`;
+}
+
+/* ------------------------------------------------------------ toast */
+let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1800);}
+
+/* ------------------------------------------------------------ init */
+renderPlanets();renderTabs();renderChart();renderChips();renderAcc();renderSvc();renderSwitcher();
+document.getElementById('prev').onclick=()=>setTheme(cur-1);
+document.getElementById('next').onclick=()=>setTheme(cur+1);
+const ovBtn=document.getElementById('ovBtn');
+ovBtn.onclick=()=>{const o=document.getElementById('overview');o.hidden=!o.hidden;ovBtn.setAttribute('aria-pressed',!o.hidden);};
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'){setTheme(cur-1);e.preventDefault();}
+  if(e.key==='ArrowRight'){setTheme(cur+1);e.preventDefault();}
+});
+const m=/theme=(\d+)/.exec(location.hash); setTheme(m?Math.min(10,Math.max(1,+m[1])):1);
+if(/overview/.test(location.hash)){document.getElementById('overview').hidden=false;ovBtn.setAttribute('aria-pressed','true');}
+</script>
+</body>
+</html>
